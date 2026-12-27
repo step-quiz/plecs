@@ -1,0 +1,62 @@
+# Descomprimeix els ZIP que es pugen a _uploads/ (o a l'arrel) i en desa el contingut.
+# El ZIP ha de tenir l'estructura de l'arrel del repositori, sense cap carpeta que ho contingui tot.
+#  · El que hi hagi a .github/ dins del ZIP s'ignora: GitHub no deixa que una Action canviï els workflows.
+#  · Un ZIP trencat es treu, no se'n desa res i l'execució acaba en vermell.
+#  · El missatge del commit no porta cap etiqueta per saltar la CI: Cloudflare Pages no el publicaria.
+#  · Es pot llançar a mà: Actions → «Extract and commit zip uploads» → Run workflow.
+name: Extract and commit zip uploads
+
+on:
+    push:
+        paths: ['_uploads/**.zip', '_uploads/**.ZIP', '*.zip', '*.ZIP']
+    workflow_dispatch:
+
+permissions:
+    contents: write
+    actions: write
+
+concurrency:
+    group: unzip-uploads-${{ github.ref }}
+    cancel-in-progress: false
+
+jobs:
+    unzip:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Descomprimeix els ZIP
+              run: |
+                  git pull --ff-only origin "$GITHUB_REF_NAME"
+                  shopt -s nullglob nocaseglob
+                  for z in _uploads/*.zip *.zip; do
+                    rc=0
+                    unzip -o "$z" -d . -x '.github/*' '__MACOSX/*' '*.DS_Store' || rc=$?
+                    # 0 = correcte; 1 = avisos, però s'ha descomprimit tot
+                    if [ "$rc" -gt 1 ]; then
+                      echo "$z" >> "$RUNNER_TEMP/trencats.txt"
+                    fi
+                    rm -- "$z"
+                  done
+
+            - name: Desa els canvis i llança les proves
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git add -A
+                  if ! git diff --cached --quiet; then
+                    git commit -q -m "Auto-extract uploaded zip"
+                    git pull --rebase origin "$GITHUB_REF_NAME"
+                    git push origin "HEAD:$GITHUB_REF_NAME"
+                    # Un commit d'una Action no en llança cap altra: les proves es llancen aquí
+                    if [ -f .github/workflows/tests.yml ]; then
+                      gh workflow run tests.yml --ref "$GITHUB_REF_NAME"
+                    fi
+                  fi
+                  if [ -s "$RUNNER_TEMP/trencats.txt" ]; then
+                    echo "::error::ZIP trencats, no aplicats: $(tr '\n' ' ' < "$RUNNER_TEMP/trencats.txt")"
+                    exit 1
+                  fi
