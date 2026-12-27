@@ -1,0 +1,69 @@
+/*
+============================================================================
+PROJECTE: plecs (Step Quiz, vanilla JS)
+FITXER: css/fulls.css
+ROL: El full A4 per imprimir (fulls.html). Al paper, cada cercle fa 8,6 cm de
+     diàmetre (l'SVG fa 88 mm i 8,8 unitats: una unitat és 1 cm).
+DEPENDÈNCIES: css/tokens.css, css/plecs.css (es carreguen abans).
+============================================================================
+*/
+@page {
+    size: A4;
+    margin: 12mm;
+}
+#full,
+.peu {
+    max-width: 186mm;
+}
+#full .capcalera p {
+    margin: 6px 0 12px;
+}
+.cercles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 88mm));
+    justify-content: space-between;
+    gap: 6mm 8mm;
+}
+.cercle {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.cercle .vora {
+    fill: #ffffff;
+    stroke: #111827;
+    stroke-width: 0.04;
+}
+.cercle .linia {
+    stroke: #111827;
+    stroke-width: 0.045;
+    stroke-dasharray: 0.22 0.14;
+}
+.cercle .centre {
+    fill: #111827;
+}
+.cercle .nom {
+    font-family: var(--lletra);
+    font-size: 0.6px;
+    font-weight: 700;
+    fill: #111827;
+}
+@media print {
+    body {
+        padding: 0;
+        font-size: 12pt;
+        color: #000000;
+        background: #ffffff;
+    }
+    h1 {
+        color: #000000;
+    }
+    .accions {
+        display: none;
+    }
+    .peu {
+        margin-top: 8mm;
+        font-size: 9pt;
+        color: #333333;
+    }
+}

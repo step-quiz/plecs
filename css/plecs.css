@@ -1,0 +1,663 @@
+/*
+============================================================================
+PROJECTE: plecs (Step Quiz, vanilla JS)
+FITXER: css/plecs.css
+ROL: Estils de Plecs: portada, passos, dibuixos, textos i controls. Mòbil des
+     de 320 px sense desplaçament horitzontal; clar i fosc amb css/tokens.css.
+     El paper és clar en tots dos modes: el que s'hi dibuixa a sobre porta
+     sempre tinta fosca (--tinta-paper, --vora-paper).
+DEPENDÈNCIES: css/tokens.css (es carrega abans).
+============================================================================
+*/
+* {
+    box-sizing: border-box;
+}
+html {
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    margin: 0;
+    -webkit-tap-highlight-color: transparent;
+    padding: 12px 16px 24px;
+    font-family: var(--lletra);
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--text);
+    background: var(--fons);
+}
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+a {
+    color: var(--primari-fosc);
+}
+[hidden] {
+    display: none !important;
+}
+:focus-visible {
+    outline: 3px solid var(--t-triat);
+    outline-offset: 2px;
+}
+main,
+.peu {
+    max-width: 1100px;
+    margin-inline: auto;
+}
+h1 {
+    margin: 0;
+    font-size: 1.5em;
+    line-height: 1.2;
+    color: var(--primari-fosc);
+}
+h1:focus {
+    outline: none;
+}
+h2 {
+    margin: 0 0 4px;
+    font-size: 1.1em;
+    line-height: 1.25;
+}
+.panell h2 {
+    margin-top: 18px;
+}
+p {
+    margin: 0 0 10px;
+}
+.lema,
+.crida {
+    margin: 2px 0 10px;
+    color: var(--text-suau);
+}
+.intro {
+    max-width: 60ch;
+}
+.peu {
+    margin-top: 20px;
+    color: var(--text-suau);
+    font-size: 0.85em;
+}
+
+/* ── Portada ───────────────────────────────────────────────────────────── */
+.targetes {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 12px;
+}
+.targetes li {
+    display: grid;
+}
+.targeta {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid var(--vora-panell);
+    border-radius: var(--radi);
+    background: var(--panell);
+    box-shadow: var(--ombra);
+    color: var(--text);
+    text-decoration: none;
+}
+.targeta:hover {
+    border-color: var(--primari);
+}
+.targeta h2 {
+    color: var(--primari-fosc);
+}
+.targeta p {
+    margin: 0;
+    font-size: 0.92em;
+}
+.targeta .curs {
+    margin-top: 6px;
+    font-size: 0.82em;
+    color: var(--text-suau);
+}
+.feta {
+    margin-left: 8px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--be-fons);
+    color: var(--be);
+    font-weight: 700;
+}
+
+/* ── Activitat ─────────────────────────────────────────────────────────── */
+.molla {
+    margin-bottom: 6px;
+}
+.molla a {
+    display: inline-block;
+    padding: 6px 0;
+    font-size: 0.92em;
+}
+.passos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0 0 12px;
+}
+.passos a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 4px 2px;
+    border: 1px solid var(--vora-panell);
+    border-radius: 999px;
+    background: var(--panell);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.95em;
+    text-align: center;
+    text-decoration: none;
+}
+.passos a[aria-current] {
+    background: var(--primari);
+    border-color: var(--primari);
+    color: var(--panell);
+}
+@media (min-width: 600px) {
+    .passos {
+        max-width: 560px;
+    }
+}
+@media (max-width: 359px) {
+    .passos {
+        gap: 4px;
+    }
+    .passos a {
+        padding-inline: 0;
+        font-size: 0.85em;
+    }
+}
+.cos {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 16px;
+    align-items: start;
+}
+@media (max-width: 760px) {
+    .cos {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+}
+.zona-full,
+.zona-panell {
+    background: var(--panell);
+    border: 1px solid var(--vora-panell);
+    border-radius: var(--radi);
+    box-shadow: var(--ombra);
+}
+.zona-full {
+    padding: 6px;
+}
+.zona-panell {
+    padding: 12px 14px 14px;
+}
+
+/* ── Textos i controls ─────────────────────────────────────────────────── */
+.lloc-missatge {
+    display: flow-root;
+    min-height: 6.4em; /* perquè els botons no es moguin quan canvia el text */
+}
+.missatge.fet {
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--be-fons);
+    color: var(--be);
+}
+.zona-panell .pregunta {
+    font-weight: 700;
+}
+.activitat[data-pas='rao'] .lloc-missatge {
+    min-height: 0;
+}
+.nota,
+.viu {
+    color: var(--text-suau);
+}
+.viu {
+    font-variant-numeric: tabular-nums;
+}
+.regla,
+.raonament,
+.pista {
+    padding: 8px 10px;
+    border-left: 4px solid var(--primari);
+    border-radius: 0 6px 6px 0;
+    background: var(--fons);
+}
+.pista {
+    border-left-color: var(--pista-vora);
+    background: var(--pista-fons);
+}
+.instruccions {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+}
+.instruccions li {
+    margin-bottom: 8px;
+}
+.accions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 10px;
+}
+.accions.final {
+    margin: 14px 0 0;
+}
+.zona-panell button,
+.boto {
+    display: inline-block;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--primari);
+    border-radius: var(--radi);
+    background: var(--panell);
+    color: var(--text);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+.panell > .boto {
+    margin: 0 8px 10px 0;
+}
+.panell > button {
+    margin: 0 8px 10px 0;
+}
+.zona-panell button:disabled {
+    border-color: var(--vora-panell);
+    color: var(--text-suau);
+    background: var(--fons);
+    cursor: default;
+}
+.boto.primari {
+    background: var(--primari);
+    color: var(--panell);
+}
+.zona-panell button:active,
+.boto:active,
+.passos a:active {
+    filter: brightness(0.92);
+}
+.aposta {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 12px;
+}
+.aposta button {
+    text-align: left;
+}
+.aposta button.triada {
+    border-style: dashed;
+}
+.aposta button[aria-pressed='true'] {
+    background: var(--primari);
+    color: var(--panell);
+}
+.aposta[aria-label] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.aposta[aria-label] button {
+    padding: 8px 2px;
+    text-align: center;
+}
+.llisca {
+    margin: 0 0 10px;
+}
+.llisca label {
+    display: block;
+    font-weight: 600;
+}
+.llisca input {
+    display: block;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    accent-color: var(--primari);
+    touch-action: pan-y;
+}
+.comptadors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-bottom: 10px;
+}
+.comptador {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.comptador .nom {
+    min-width: 6.6em;
+    font-weight: 600;
+}
+.comptador button {
+    min-width: 44px;
+    padding: 4px;
+}
+.comptador output {
+    min-width: 1.4em;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.15em;
+}
+.classe {
+    width: 100%;
+    max-width: 360px;
+    margin-bottom: 10px;
+    border-collapse: collapse;
+}
+.classe th,
+.classe td {
+    padding: 4px;
+    text-align: left;
+    border-bottom: 1px solid var(--vora-panell);
+}
+.classe input {
+    width: 100%;
+    min-height: 44px;
+    padding: 4px 8px;
+    border: 1px solid var(--text-suau);
+    border-radius: 6px;
+    background: var(--fons);
+}
+.tots {
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 2px solid var(--vora-panell);
+}
+.tots p {
+    margin: 0;
+}
+.tots .context {
+    margin-top: 14px;
+    font-size: 0.85em;
+    font-weight: 700;
+    color: var(--text-suau);
+}
+
+/* ── El dibuix ─────────────────────────────────────────────────────────── */
+.full {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 76vh;
+    background: var(--t-fons);
+    border-radius: 6px;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+.full.amb-gest {
+    touch-action: none; /* ha d'anar al <svg>: a dins, Chrome no en fa cas */
+}
+.full.mini {
+    pointer-events: none;
+}
+.full line,
+.full polyline,
+.full path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.full .rastre {
+    fill: none;
+    stroke: var(--t-rastre);
+    stroke-width: 0.07;
+    stroke-dasharray: 0.35 0.3;
+}
+.full .cara,
+.full .revers {
+    fill: var(--cara);
+    stroke: var(--vora-paper);
+    stroke-width: 0.08;
+    stroke-linejoin: round;
+}
+.full .revers {
+    fill: var(--revers);
+}
+.full .capa {
+    fill-opacity: 0.88;
+}
+.full .ombra {
+    fill: #0b1220;
+    opacity: 0.16;
+}
+.full .triangle {
+    fill: #c2410c;
+    fill-opacity: 0.14;
+    stroke: #c2410c;
+    stroke-width: 0.14;
+    stroke-linejoin: round;
+}
+.full .triangle.be {
+    fill: #047857;
+    stroke: #047857;
+}
+.full .angle {
+    stroke: #c2410c;
+    stroke-width: 0.09;
+}
+.full .marca {
+    stroke: var(--t-rastre);
+    stroke-width: 0.12;
+}
+.full .plec-marcat {
+    stroke: #64748b;
+    stroke-width: 0.09;
+    stroke-dasharray: 0.5 0.35;
+}
+.full .plec-viu {
+    stroke: #c2410c;
+    stroke-width: 0.2;
+}
+.full .guia {
+    stroke: var(--t-rastre);
+    stroke-width: 0.1;
+    stroke-dasharray: 0.2 0.3;
+}
+.full .radi {
+    stroke: #c2410c;
+    stroke-width: 0.24;
+}
+.full .radi.segon {
+    stroke: #1d4ed8;
+}
+.full .radi.baixat {
+    stroke-width: 0.34;
+    stroke-dasharray: 0.7 0.5;
+}
+.full .radi.be {
+    stroke: #047857;
+    stroke-width: 0.3;
+}
+.full .contorn,
+.full .contorn-tri {
+    fill: none;
+    stroke: var(--vora-paper);
+    stroke-width: 0.1;
+}
+.full .contorn-tri {
+    stroke-width: 0.22;
+}
+.full .quadrat {
+    fill: #c2410c;
+    fill-opacity: 0.12;
+    stroke: #c2410c;
+    stroke-width: 0.12;
+}
+.full .meitat {
+    fill: var(--revers);
+    fill-opacity: 0.75;
+    stroke: var(--vora-paper);
+    stroke-width: 0.08;
+}
+.full .zona-tri {
+    fill: #fdba74;
+}
+.full .zona-quad {
+    fill: #bfdbfe;
+}
+.full .p-tri {
+    fill: #c2410c;
+}
+.full .p-quad {
+    fill: #1d4ed8;
+}
+.full .punt {
+    fill: #c2410c;
+    stroke: #ffffff;
+    stroke-width: 0.1;
+}
+.full .frontera {
+    stroke: var(--vora-paper);
+    stroke-width: 0.16;
+}
+
+/* Plecs que surten d'un punt */
+.full .plec {
+    stroke-width: 0.2;
+}
+.full .plec.neutre {
+    stroke: #475569;
+    stroke-dasharray: 0.5 0.35;
+}
+.full .plec.muntanya {
+    stroke: #c2410c;
+    stroke-width: 0.26;
+}
+.full .plec.vall {
+    stroke: #1d4ed8;
+    stroke-width: 0.26;
+    stroke-dasharray: 0.55 0.45;
+}
+.full .extrem {
+    stroke: var(--t-triat);
+    stroke-width: 0.26;
+}
+.full .extrem.prim {
+    stroke-width: 0.12;
+}
+.full .cami {
+    stroke: #c2410c;
+    stroke-width: 0.24;
+}
+.full .cami.torna {
+    stroke: #1d4ed8;
+}
+.full .cami-plec {
+    stroke: #475569;
+    stroke-width: 0.12;
+    stroke-dasharray: 0.25 0.3;
+}
+
+/* La tira de paper */
+.full .marca-tira {
+    stroke: #c2410c;
+    stroke-width: 0.16;
+}
+.full .marca-tira.ultima {
+    stroke-width: 0.3;
+}
+.full .exacte {
+    stroke: var(--t-rastre);
+    stroke-width: 0.11;
+    stroke-dasharray: 0.3 0.25;
+}
+.full .salt {
+    stroke: var(--primari);
+    stroke-width: 0.16;
+}
+.full .error {
+    stroke: var(--t-triat);
+    stroke-width: 0.3;
+}
+
+/* Un sol tall */
+.full .retolador {
+    stroke: #c2410c;
+    stroke-width: 0.26;
+}
+.full .revers.fora-tri {
+    fill-opacity: 0.92;
+}
+.full .cara.dins-tri {
+    fill: #ffedd5;
+}
+.full .tall {
+    stroke: #dc2626;
+    stroke-width: 0.2;
+    stroke-dasharray: 0.7 0.4;
+}
+
+/* Lletres */
+.full .mida,
+.full .nom {
+    font-family: var(--lletra);
+    font-size: 0.95px;
+    fill: var(--text);
+}
+.full .nom {
+    font-weight: 700;
+    font-size: 1.15px;
+}
+.full .num {
+    font-weight: 700;
+    fill: var(--primari-fosc);
+}
+.full .ultima {
+    font-weight: 700;
+}
+.full .mida.dins,
+.full .nom.dins {
+    fill: var(--tinta-paper);
+}
+.full .nom.dins {
+    /* Un contorn clar perquè la lletra es llegeixi encara que hi passi una línia */
+    stroke: #ffffff;
+    stroke-width: 0.35;
+    stroke-linejoin: round;
+    paint-order: stroke;
+}
+
+/* Agafadors */
+.manec {
+    cursor: grab;
+}
+.manec.arrossegant {
+    cursor: grabbing;
+}
+.manec.amagat {
+    display: none;
+}
+.manec .nucli {
+    fill: var(--t-triat);
+    stroke: #ffffff;
+    stroke-width: 0.12;
+}
+.manec .halo {
+    fill: var(--t-triat);
+    fill-opacity: 0.12;
+    stroke: var(--t-triat);
+    stroke-width: 0.09;
+    stroke-opacity: 0.6;
+}
+.manec:focus {
+    outline: none;
+}
+.manec:focus-visible .halo,
+.manec.arrossegant .halo {
+    stroke-width: 0.2;
+    stroke-opacity: 1;
+}

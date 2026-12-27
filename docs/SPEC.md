@@ -1,0 +1,69 @@
+# SPEC — plecs
+
+Static web (`plecs.step-quiz.net`). Catalan UI, students aged 13–18. English docs for a cold-start agent.
+
+## Hard constraints
+- Classic scripts, works from `file://`; no ES modules, `fetch`, network, `Math.random`, inline scripts/styles or `style`
+  attributes (CSP in `_headers`). ES5-style code (`var`, `function`), 4 spaces, Prettier config in `.prettierrc.json`.
+- Every JS file has the banner with `FITXER: <path>`. No `http(s)://` literal in JS (`#compas` in `index.html` holds a base).
+- Phone first: 320 px without horizontal scroll, controls ≥ 44 px, light and dark, `prefers-reduced-motion`, keyboard parity.
+- Paper is light in both themes, so anything drawn on it uses dark ink (class `dins`, `--tinta-paper`).
+
+## Units and conventions
+- Model coordinates: y up, 1 unit = 1 cm on a 16 × 16 sheet (a square of 16 cm can be cut out of an A4). In `a4.js` one cm
+  is `E = 0.45` units. Angles in degrees in the UI, radians inside `Plec.gira`.
+- An exact length has at most one decimal in cm; anything else carries `≈` (`Comu.coma`).
+
+## Activity contract
+`window.Activitats['<id>'] = { ordre, caixa(pas), mini(L), plega(ctx), mou(ctx), rao(ctx), isi(ctx), enllac? }`
+- `caixa(pas)` → `[x0, y0, x1, y1]`, the visible box; `pas` ∈ `plega | mou | rao | isi | mini`.
+- `mini(L)` draws the card of the home page.
+- `plega(ctx)` draws the flat sheet; may return `{ anima: paint(k), ms }`, k from 0 to 1, for «Mira com es plega».
+- `rao(ctx)` returns `paint(hintsOpen, stepsOpen)`; `app.js` handles the hints and calls it after every change.
+- `ctx = { L, C, panell, missatge, diu(key, values), fet(key, values), nota() }`. `diu` writes a message; `fet` writes it as
+  the verdict and saves the step; `nota` only saves it. Keys are relative to the activity (`'mou.inici'`).
+- `enllac`: hash of the matching challenge in `compas.step-quiz.net` (only `equilater`: `#E1`).
+
+## Shared pieces
+| File | Contract |
+|---|---|
+| `js/ui/comu.js` | `Comu.diu(el, 'id.step.key', values)` writes one `<span data-frase="key.n">` per sentence; `{x}` placeholders; non-breaking spaces inside «16 cm» and «16 − x». Nothing is marked inside `[data-sense-frases]`. `aposta` = question with options: wrong → `diu` of that option, right → removes the options and calls back. |
+| `js/ui/llenc.js` | `Llenc.munta(svg, box)` → `L`: `pol, trenc, lin, cercle, arc, sector, txt, paper, anima, agafador, toca, situa, neteja`. `neteja()` clears the drawing but not the handles. Pointer events are listened on the whole SVG; the nearest handle within 54 px is grabbed and keeps its offset to the finger; a movement under 4 px is a tap. |
+| `js/ui/app.js` | Router by `location.hash`; review mode by `?frases=1`. |
+
+## Engines (pure, no DOM, dual export)
+| File | What |
+|---|---|
+| `js/motor/plec.js` | `mediatriu(p, q)`, `plega(sheet, A, P)` → `{recta, mou, queda, solapa, talls, costats}`, `haga(c, x)` → `{baix, dalt, plegat, tall}`, `capes`/`plegaCapes` (stacked layers as isometries), `rectesDe(segments)` = number of different carrier lines, `atzar(seed)` |
+| `js/motor/vertex.js` | `obertura(angles)` = abs(a₁ − a₂ + a₃ − …); `tanca` = 0; `assigna(angles)` → M/V by the crimp proof of Kawasaki's theorem (fold the smallest angle, merge, repeat); `CERCLES` for `fulls.html` |
+| `js/motor/tira.js` | Marks j/n: odd j folds the right side, even j the left one; `volta(n)`, `periode(n)` |
+| `js/motor/tall.js` | Four rigid sectors around the incentre; sector CA is fixed, sector AT turns π·t around IA, IB is solved from the spherical linkage. At t = 1 the three sides lie on line AC |
+
+## Mathematics, by activity
+- `punt-mitja`: sheet of side c, vertex to (x, c): legs x and (c² − x²)/2c, hypotenuse (c² + x²)/2c; second triangle: legs
+  c − x and 2cx/(c + x). With c = 160 mm the three lengths are whole mm only for x = 40, 80 and 120. x = c·p/q gives
+  q² − p², 2pq, q² + p². 20-21-29 comes from 2/5 and also from 3/7: both are accepted.
+- `atzar`: the flap is a triangle iff P is inside both circles of radius c centred at the two neighbours of A. Area π/2 − 1.
+  Estimate shown: 2(t/n + 1).
+- `equilater`: AB' = AB and B' on the bisector of AB. Largest: side c/cos 15° = c(√6 − √2) at 15°.
+- `a4`: crease of a 45° fold = √2 · short side. Half a sheet of ratio r has ratio 2/r.
+- `cinc-parts`: folds for 1/n = order of 2 mod n (n odd); the error is divided by 2^k; R/L sequence read backwards = binary
+  period of 1/n.
+- `vertex-pla`: Kawasaki (both directions) and Maekawa, proved with the flattened polygon (interior angles 0° and 360°).
+- `un-tall`: triangle molecule (three bisectors and the perpendicular from the incentre to AB). Square: two diagonals.
+
+## Texts and review mode
+- `js/ui/textos.js` is data only: activity → step → key → array of sentences. `rao` = `{pregunta, pistes[], passos[]}`.
+- `?frases=1`: «Plega» and «Per què?» are reviewed in place (everything open); under «Mou» and «I si…?» a list shows every
+  text of the step with the moment when it appears (`js/ui/contextos.js`). Titles and summaries are reviewed on the home
+  page only. Each sentence can be reviewed in exactly one place.
+
+## Tests
+- `tests/plec.test.js`: 20,000 random folds (area, congruent flap, triangle/quadrilateral against the two arcs), Haga lengths.
+- `tests/motors.test.js`: layers, Kawasaki/Maekawa on 3,000 random vertices, n ≤ 199 for the strip, 500 random triangles
+  (rigid, joined, collinear sides), the four discs.
+- `tests/repo.test.js`: cited files, script order, forbidden APIs, banners, texts (≤ 40 words, quotes, one sentence per item,
+  contexts, missing keys), licence, CSP, workflows.
+- `tests/docs_vs_codi.py`: README table, routes, storage key and teacher's key against the code.
+- `tests/navegador.py` (manual, Playwright): 29 screens × 3 sizes, seven activities by touch at 412 and 320 px, keyboard,
+  labels inside the drawing, controls ≥ 44 px, with `window.claude` defined.

@@ -1,0 +1,9 @@
+# Només el codi: els HTML, els Markdown i els fitxers de dades queden com estan
+*.html
+*.md
+*.svg
+_headers
+_uploads/
+*.json
+# Revisió de textos (?frases=1): còpia exacta de la skill artifact-revisio, no s'edita aquí
+js/frases-web.js

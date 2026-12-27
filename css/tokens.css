@@ -1,0 +1,87 @@
+/*
+============================================================================
+PROJECTE: plecs (Step Quiz, vanilla JS)
+FITXER: css/tokens.css
+ROL: Colors i mides comuns, en mode clar i fosc (els de Regle i compàs, més
+     les dues cares del paper). Contrast del text ≥ 4,5:1.
+DEPENDÈNCIES: cap. Es carrega abans de css/plecs.css.
+============================================================================
+*/
+:root {
+    color-scheme: light dark;
+    --text: #1e293b;
+    --text-suau: #475569;
+    --fons: #f8fafc;
+    --panell: #ffffff;
+    --vora-panell: #e2e8f0;
+    --primari: #0f766e;
+    --primari-fosc: #115e59;
+    --primari-clar: #ccfbf1;
+
+    /* El full: una cara clara i un revers de color, com el paper d'origami */
+    --t-fons: #eef4f3;
+    --cara: #ffffff;
+    --revers: #5bb5aa;
+    --vora-paper: #1e293b;
+    --tinta-paper: #1e293b;
+    --t-rastre: #64748b;
+    --t-triat: #c2410c;
+    --t-tri: #c2410c;
+    --t-quad: #1d4ed8;
+    --be: #047857;
+    --be-fons: #d1fae5;
+    --pista-fons: #fef3c7;
+    --pista-vora: #b45309;
+
+    --radi: 10px;
+    --ombra: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --lletra: system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, 'Helvetica Neue', Arial, sans-serif;
+}
+:root[data-theme='light'] {
+    color-scheme: light;
+}
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --text: #e2e8f0;
+    --text-suau: #a3b1c4;
+    --fons: #0f172a;
+    --panell: #1e293b;
+    --vora-panell: #334155;
+    --primari: #2dd4bf;
+    --primari-fosc: #5eead4;
+    --primari-clar: #134e4a;
+    --t-fons: #16202b;
+    --cara: #e7e5e4;
+    --revers: #3f9e93;
+    --vora-paper: #0b1220;
+    --t-rastre: #94a3b8;
+    --t-triat: #fb923c;
+    --be: #6ee7b7;
+    --be-fons: #064e3b;
+    --pista-fons: #3b2f12;
+    --pista-vora: #fbbf24;
+    --ombra: none;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        --text: #e2e8f0;
+        --text-suau: #a3b1c4;
+        --fons: #0f172a;
+        --panell: #1e293b;
+        --vora-panell: #334155;
+        --primari: #2dd4bf;
+        --primari-fosc: #5eead4;
+        --primari-clar: #134e4a;
+        --t-fons: #16202b;
+        --cara: #e7e5e4;
+        --revers: #3f9e93;
+        --vora-paper: #0b1220;
+        --t-rastre: #94a3b8;
+        --t-triat: #fb923c;
+        --be: #6ee7b7;
+        --be-fons: #064e3b;
+        --pista-fons: #3b2f12;
+        --pista-vora: #fbbf24;
+        --ombra: none;
+    }
+}
