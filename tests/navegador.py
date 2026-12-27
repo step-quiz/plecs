@@ -2,9 +2,10 @@
 """
 PROJECTE: plecs (Step Quiz, vanilla JS)
 FITXER: tests/navegador.py
-ROL: Prova el web en un Chrome de debò: totes les pantalles, el dit, el teclat i
-     els textos del dibuix. No és a tests/run-all.js, perquè GitHub no hi té
-     Playwright: s'executa a mà abans de lliurar cap canvi de js/ o css/.
+ROL: Prova el web en un Chrome de debò: totes les pantalles, el dit, el teclat,
+     els textos del dibuix, els fulls per imprimir i la revisió de frases. No és a
+     tests/run-all.js, perquè GitHub no hi té Playwright: s'executa a mà abans de
+     lliurar cap canvi de js/ o css/.
      El DIT va amb esdeveniments tàctils reals (CDP). Amb el ratolí simulat no es
      veia que Chrome desplaçava la pàgina en lloc de moure el punt (27/12/2026).
 ÚS: python3 tests/navegador.py [--captures CARPETA]
@@ -12,6 +13,7 @@ ROL: Prova el web en un Chrome de debò: totes les pantalles, el dit, el teclat 
 """
 import argparse
 import math
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -20,8 +22,9 @@ from playwright.sync_api import sync_playwright
 
 ARREL = Path(__file__).resolve().parent.parent
 URL = (ARREL / 'index.html').as_uri()
-IDS = ['punt-mitja', 'atzar', 'equilater', 'a4', 'cinc-parts', 'vertex-pla', 'un-tall']
+IDS = ['punt-mitja', 'atzar', 'equilater', 'a4', 'cinc-parts', 'vertex-pla', 'un-tall', 'parabola', 'triseccio', 'capsa']
 PANTALLES = [''] + [i + p for i in IDS for p in ('', '-mou', '-rao', '-isi')]
+FULLS = {'': 'vertex-pla', '#parabola': 'parabola', '#triseccio': 'triseccio'}  # adreça → activitat on torna
 mals = []
 
 
@@ -135,7 +138,7 @@ def polar(c, r, g):
 
 
 def amb_el_dit(m):
-    """Les set activitats, de cap a peus, amb el dit."""
+    """Les deu activitats, de cap a peus, amb el dit."""
     m.ves('punt-mitja-mou')
     m.arrossega((0, 0), (6, 9))
     m.mira('a mig camí')
@@ -226,6 +229,67 @@ def amb_el_dit(m):
     m.boto('Desfés el plec', 'Desfés el plec', 'Per la diagonal que puja', 'Per la diagonal que baixa')
     m.fet('dues diagonals')
 
+    m.ves('parabola-mou')
+    m.arrossega((0, 0), (9, 0))
+    ok(m.missatge().startswith('Cada plec'), 'parabola-mou: a mitja vora encara no hi ha prou plecs per preguntar')
+    m.arrossega((9, 0), (15.9, 0))
+    m.boto('Al punt mitjà del plec', 'Al punt del plec més proper al punt F', 'Just a sobre del punt Q')
+    m.fet('amb el dit')
+    for a, b in ((15.9, 11), (11, 0.2), (0.2, 8)):
+        m.arrossega((a, 0), (b, 0))
+        m.mira(f'punt Q a {b}')
+    m.boto('Torna a començar')
+    m.ves('parabola-isi')
+    for a, b in (((11, 10), (9, 12)), ((9, 12), (16, 12))):
+        m.arrossega(a, b)
+        m.mira(f'punt F a {b}')
+    m.fet('amb el punt F a dins i a fora')
+    for a, b, que in (((16, 12), (18.5, 17), 'fora'), ((18.5, 17), (1, 1), 'fora'), ((1, 1), (8.7, 9), 'al centre'),
+                      ((8.6, 9), (13.5, 9), 'sobre'), ((13.6, 9), (7, 6), 'dins')):
+        m.arrossega(a, b)
+        m.mira(f'punt F a {b}')
+        ok(que in m.p.locator('.viu').text_content(), f'parabola-isi: amb el punt F a {b} ha de dir «{que}»')
+
+    m.ves('triseccio-mou')
+    for g in (66, 60, 75, 54):
+        x = 4 / math.tan(math.radians(g / 3))
+        m.arrossega((0, 0), (3, 1.5))
+        m.mira('abans d’arribar a la recta r')
+        m.arrossega((3, 1.5), (15.5, 4))
+        ok('encara no' in m.missatge(), f'triseccio-mou: amb {g}° i el vèrtex a (15,5; 4) encara no és bo')
+        m.arrossega((15.5, 4), (x, 4))
+        m.p.wait_for_timeout(1300)
+        m.fet(f'angle de {g}°')
+        ok(f'tres angles de {g // 3}°' in m.missatge(), f'triseccio-mou: {g}° en tres parts')
+        m.boto('Un altre angle')
+    m.ves('triseccio-isi')
+    for k in range(2, 9):
+        u = min(7.6 / k, 5.6 / k ** (2 / 3), 3.4)
+        m.arrossega((-0.6 * u, -u), (-2 * k ** (1 / 3) * u, -u))
+        m.fet(f'arrel cúbica de {k}')
+        if k < 8:
+            m.boto('Llargada de OB + 1')
+    ok(m.missatge().endswith('= 2.'), f'triseccio-isi: l’arrel cúbica de 8 és 2, i diu «{m.missatge()}»')
+
+    m.ves('capsa-mou')
+    plec = lambda h: (0.7 + 0.72 * (12 - h), 11.6 + 0.72 * 6)
+    m.boto('Aquesta és la de més volum')
+    ok('més altura' in m.missatge(), 'capsa-mou: amb 1 cm ha de dir que n’hi ha una de més alta')
+    for a, b in ((1, 4.5), (4.5, 5.9), (5.7, 0.1), (0.3, 3)):
+        m.arrossega(plec(a), plec(b))
+        m.mira(f'altura {b}')
+    m.boto('Aquesta és la de més volum')
+    ok('menys altura' in m.missatge(), 'capsa-mou: amb 3 cm ha de dir que n’hi ha una de més baixa')
+    m.arrossega(plec(3), plec(2))
+    m.boto('Aquesta és la de més volum')
+    m.fet('2 cm')
+    m.ves('capsa-isi')
+    m.boto('2 cm', '4,5 cm', '3 cm')
+    m.fet('3 cm')
+    for v in (6, 17, 24):
+        m.control(v)
+    ok('1.024' in m.p.locator('.viu').text_content(), 'capsa-isi: amb 24 cm el volum màxim és d’1.024 cm³')
+
 
 def amb_el_teclat(m):
     """Els «Mou» que tenen agafadors, només amb el teclat."""
@@ -263,6 +327,87 @@ def amb_el_teclat(m):
     agafa(1)
     m.tecles(('ArrowRight', 6))
     m.mira('vèrtex B amb el teclat')
+    m.ves('parabola-mou')
+    agafa()
+    m.tecles(('ArrowRight', 32))
+    m.boto('Just a sobre del punt Q')
+    m.fet('amb el teclat')
+    m.ves('parabola-isi')
+    agafa()
+    m.tecles(('ArrowRight', 8))
+    m.fet('amb el teclat')
+    m.ves('triseccio-mou')
+    agafa()
+    m.tecles(('ArrowUp', 1), ('ArrowLeft', 23))
+    m.p.wait_for_timeout(1300)
+    m.fet('amb el teclat')
+    m.ves('triseccio-isi')
+    agafa()
+    for _ in range(60):  # fins que el punt B cau sobre la recta s
+        if m.missatge().startswith('Fet!'):
+            break
+        m.tecles(('ArrowLeft', 1))
+    m.fet('amb el teclat')
+    m.ves('capsa-mou')
+    agafa()
+    m.tecles(('ArrowLeft', 10))
+    m.boto('Aquesta és la de més volum')
+    m.fet('amb el teclat')
+
+
+def fulls(nav):
+    """Els fulls per imprimir: a la pantalla d'un mòbil i al paper (una sola pàgina A4 cada un)."""
+    for on, activitat in FULLS.items():
+        m = Mobil(nav, 320)
+        m.on = 'fulls.html' + on
+        m.p.goto((ARREL / 'fulls.html').as_uri() + on)
+        m.p.wait_for_timeout(60)
+        m.mira()
+        ok(m.p.locator(f'a[href="index.html#{activitat}"]').count() == 1, f'{m.on}: no torna a {activitat}')
+        m.c.close()
+        p = nav.new_page()
+        p.goto((ARREL / 'fulls.html').as_uri() + on)
+        pagines = len(re.findall(rb'/Type\s*/Page\b(?!s)', p.pdf(prefer_css_page_size=True)))
+        ok(pagines == 1, f'fulls.html{on}: ocupa {pagines} pàgines')
+        p.close()
+
+
+def frases(nav):
+    """Amb ?frases=1, cada frase de js/ui/textos.js es pot revisar en un sol lloc."""
+    p = nav.new_page()
+    p.goto(URL)
+    totes = p.evaluate('''() => {
+        const r = {};
+        (function volta(x, k) {
+            if (typeof x === 'string') r[k] = x;
+            else if (Array.isArray(x) && typeof x[0] === 'string') x.forEach((f, i) => (r[k + '.' + i] = f));
+            else Object.keys(x).forEach(q => volta(x[q], k ? k + '.' + q : q));
+        })(window.Textos, '');
+        return r;
+    }''')
+    on = {}
+    adreces = ['index.html?frases=1' + ('#' + q if q else '') for q in PANTALLES] + ['fulls.html?frases=1' + f for f in FULLS]
+    for a in adreces:
+        p.goto('about:blank')
+        p.goto(ARREL.as_uri() + '/' + a)
+        p.wait_for_timeout(250)
+        vistes, caixes = p.evaluate('''() => [
+            [...document.querySelectorAll('[data-frase]')]
+                .filter(e => !e.closest('[data-sense-frases]') && e.getClientRects().length)
+                .map(e => [e.dataset.frase, e.dataset.fraseFont || e.textContent.replace(/\\s+/g, ' ')]),
+            document.querySelectorAll('frases-caixa').length,
+        ]''')
+        ok(len(vistes) == caixes, f'{a}: {len(vistes)} frases i {caixes} caixes')
+        for k, t in vistes:
+            on.setdefault(k, []).append(a)
+            ok(totes.get(k) == t, f'{a}: la frase {k} no és la de textos.js')
+    falten = [k for k in totes if k not in on]
+    # «Imprimeix» i «Torna a l’activitat» són els mateixos botons a tots els fulls
+    repetides = [k for k, v in on.items() if len(v) > 1 and k not in ('fulls.imprimeix', 'fulls.torna')]
+    ok(not falten, f'frases que no es poden revisar enlloc: {falten[:10]}')
+    ok(not repetides, f'frases que es revisen en més d’un lloc: {repetides[:10]}')
+    p.close()
+    return len(totes)
 
 
 def main():
@@ -292,10 +437,13 @@ def main():
             m = Mobil(nav, ample)
             amb_el_dit(m)
             m.c.close()
-            print(f'Les set activitats amb el dit, a {ample} px')
+            print(f'Les deu activitats amb el dit, a {ample} px')
         m = Mobil(nav)
         amb_el_teclat(m)
-        print('Les set activitats amb el teclat')
+        print('Les deu activitats amb el teclat')
+        fulls(nav)
+        print(f'{len(FULLS)} fulls per imprimir')
+        print(f'{frases(nav)} frases, cada una amb un lloc on revisar-la')
         nav.close()
     print(f'\n{len(mals)} errors' if mals else '\nTot correcte.')
     sys.exit(1 if mals else 0)

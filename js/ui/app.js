@@ -169,7 +169,11 @@
                 C.desaFet(id, 'rao');
                 if (a.enllac) {
                     var base = document.getElementById('compas');
-                    var e = enllac(C.el('p', 'nota', ctx.panell), T.web.enllac, base.href + a.enllac);
+                    var e = enllac(
+                        C.el('p', 'nota', ctx.panell),
+                        T.web[a.textEnllac || 'enllac'],
+                        base.href + a.enllac
+                    );
                     e.target = '_blank';
                     e.rel = 'noopener';
                 }

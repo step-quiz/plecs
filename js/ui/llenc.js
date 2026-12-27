@@ -9,7 +9,7 @@
  *      esborra). Només classes i atributs de SVG (la CSP no deixa posar style).
  *   EL GEST S'ESCOLTA A TOT L'SVG, no a l'agafador: Chrome no fa cas de
  *   «touch-action» als elements de dins d'un SVG, i el mòbil desplaçaria la
- *   pàgina (error trobat pel David en un Pixel, 27/12/2026; el prova tests/dit.py).
+ *   pàgina (error trobat pel David en un Pixel, 27/12/2026; ho prova tests/navegador.py).
  *   El dit pot caure a prop del punt: es manté la distància que hi havia en
  *   tocar, i així el dit no el tapa.
  * DEPENDÈNCIES: js/motor/plec.js

@@ -2,8 +2,8 @@
 ============================================================================
 PROJECTE: plecs (Step Quiz, vanilla JS)
 FITXER: css/fulls.css
-ROL: El full A4 per imprimir (fulls.html). Al paper, cada cercle fa 8,6 cm de
-     diàmetre (l'SVG fa 88 mm i 8,8 unitats: una unitat és 1 cm).
+ROL: Els fulls A4 per imprimir (fulls.html). Al paper, una unitat del dibuix és
+     1 cm: cada cercle fa 8,6 cm de diàmetre i el quadrat, 16 cm de costat.
 DEPENDÈNCIES: css/tokens.css, css/plecs.css (es carreguen abans).
 ============================================================================
 */
@@ -24,29 +24,48 @@ DEPENDÈNCIES: css/tokens.css, css/plecs.css (es carreguen abans).
     justify-content: space-between;
     gap: 6mm 8mm;
 }
-.cercle {
+.dibuix {
     display: block;
     width: 100%;
     height: auto;
 }
-.cercle .vora {
+.dibuix.ample {
+    max-width: 186mm; /* 18,6 unitats */
+}
+.dibuix.quadrat-16 {
+    max-width: 173mm; /* 17,3 unitats: el quadrat fa 16 cm */
+}
+.dibuix .vora {
     fill: #ffffff;
     stroke: #111827;
     stroke-width: 0.04;
 }
-.cercle .linia {
+.dibuix line {
     stroke: #111827;
     stroke-width: 0.045;
+}
+.dibuix .linia {
     stroke-dasharray: 0.22 0.14;
 }
-.cercle .centre {
+.dibuix .tall {
+    stroke-width: 0.05;
+    stroke-dasharray: 0.4 0.2;
+}
+.dibuix .centre {
     fill: #111827;
 }
-.cercle .nom {
+.dibuix .nom {
     font-family: var(--lletra);
     font-size: 0.6px;
     font-weight: 700;
     fill: #111827;
+}
+@media screen {
+    .dibuix.ample,
+    .dibuix.quadrat-16 {
+        background: #ffffff;
+        border-radius: 6px;
+    }
 }
 @media print {
     body {

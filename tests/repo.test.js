@@ -49,7 +49,7 @@ suite('1. Fitxers citats i ordre dels scripts');
     ok(
         'index.html: motors → textos → contextos → comu → llenc → activitats → app → frases-web',
         [
-            ...['plec', 'vertex', 'tira', 'tall'].map(f => `js/motor/${f}.js`),
+            ...['plec', 'vertex', 'tira', 'tall', 'conica', 'abe', 'capsa'].map(f => `js/motor/${f}.js`),
             'js/ui/textos.js',
             'js/ui/contextos.js',
             'js/ui/comu.js',
@@ -69,6 +69,16 @@ suite('1. Fitxers citats i ordre dels scripts');
             .filter(f => f.startsWith('js/activitats/'))
             .sort()
             .join(' ')
+    );
+    const fulls = read('js/ui/fulls.js');
+    const enllacos = ACTIVITATS.flatMap(a =>
+        [...read(`js/activitats/${a}.js`).matchAll(/'fulls\.html(?:#([\w-]+))?'/g)].map(m => [a, m[1] || ''])
+    );
+    const malament = enllacos.filter(([a, h]) => !new RegExp(`'${h}': \\{[^}]*torna: '${a}'`).test(fulls));
+    ok(
+        `cada full per imprimir (${enllacos.map(([a]) => a).join(', ')}) existeix i torna a la seva activitat`,
+        enllacos.length && !malament.length,
+        malament.map(([a, h]) => `${a} → fulls.html#${h}`).join(', ')
     );
     const orfes = jss.filter(f => !htmls.some(h => scripts(h).includes(f)));
     ok('no hi ha cap JS que no carregui cap pàgina', !orfes.length, orfes.join(', '));

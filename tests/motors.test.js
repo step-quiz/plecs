@@ -13,6 +13,9 @@ const Plec = require('../js/motor/plec.js');
 const Vertex = require('../js/motor/vertex.js');
 const Tira = require('../js/motor/tira.js');
 const Tall = require('../js/motor/tall.js');
+const Conica = require('../js/motor/conica.js');
+const Abe = require('../js/motor/abe.js');
+const Capsa = require('../js/motor/capsa.js');
 const rnd = Plec.atzar(11);
 const prop = (a, b, t = 1e-9) => Math.abs(a - b) <= t;
 
@@ -240,4 +243,144 @@ suite('4. Un sol tall');
     eq('plegat del tot, els tres costats són sobre la recta AC', final, tot);
     eq('les bisectrius són plecs d’una mena i la perpendicular, de l’altra', valls, tot);
 }
+suite('5. Els plecs que envolten una cònica');
+{
+    const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+    let recta = 0,
+        cercle = 0,
+        provats = 0;
+    for (let k = 0; k < 2000; k++) {
+        const F = [16 * rnd(), 1 + 6 * rnd()],
+            Q = [16 * rnd(), 0],
+            r = Plec.mediatriu(Q, F),
+            T = Conica.contacte(F, Q[0]);
+        // T és al plec i a la paràbola, i tots els altres punts del plec queden a fora (més a prop de la vora que de F)
+        let be = prop(Plec.distancia(T, r), 0, 1e-7) && prop(dist(T, F), T[1], 1e-7);
+        for (let i = 0; i < 5; i++) {
+            const s = 20 * rnd() - 10,
+                X = [T[0] - s * r.n[1], T[1] + s * r.n[0]];
+            if (Math.abs(s) > 1e-3 && !(dist(X, F) > Math.abs(X[1]))) be = false;
+        }
+        if (be) recta++;
+
+        const O = [0, 0],
+            R = 5,
+            G = [16 * rnd() - 8, 16 * rnd() - 8],
+            g = 2 * Math.PI * rnd(),
+            U = [R * Math.cos(g), R * Math.sin(g)],
+            V = Conica.contacteCercle(O, R, G, g);
+        if (!V || Math.abs(dist(G, O) - R) < 0.05) continue;
+        provats++;
+        const c = Conica.lloc(O, R, G) === 'dins' ? dist(V, O) + dist(V, G) : Math.abs(dist(V, O) - dist(V, G));
+        if (prop(Plec.distancia(V, Plec.mediatriu(U, G)), 0, 1e-6) && prop(c, R, 1e-6 * (1 + dist(V, O)))) cercle++;
+    }
+    eq('2.000 plecs sobre una recta: tangents a la paràbola just a sobre de Q', recta, 2000);
+    eq(`${provats} plecs sobre una circumferència: el·lipse a dins, hipèrbola a fora`, cercle, provats);
+    const trossos = F => Conica.corba([0, 0], 5, F, 40).length;
+    eq(
+        'la corba té un tros a dins i dos a fora',
+        [trossos([2, 1]), trossos([0, 0]), trossos([7, 2]), trossos([5, 0])].join(),
+        '1,1,2,0'
+    );
+}
+
+suite('6. Un plec que porta dos punts sobre dues rectes');
+{
+    let terc = 0,
+        arrels = 0;
+    for (let k = 1; k <= 900; k++) {
+        const g = k / 10,
+            h = 1 + 3 * rnd(),
+            t = Abe.triseca(h, Abe.lloc(h, g)),
+            an = q => (Math.atan2(q[1], q[0]) * 180) / Math.PI;
+        if (prop(t.angle, g, 1e-7) && prop(an(t.P), g / 3, 1e-7) && prop(an(t.M), (2 * g) / 3, 1e-7)) terc++;
+    }
+    eq('els angles de 0,1° a 90° queden dividits en tres parts iguals', terc, 900);
+    for (let k = 1; k <= 8; k += 0.5) {
+        const v = Abe.arrel(k, Math.cbrt(k)),
+            esc = (p, q, r) => (p[0] - q[0]) * (r[0] - q[0]) + (p[1] - q[1]) * (r[1] - q[1]);
+        const bona =
+            prop(v.B[0], -k) &&
+            prop(Plec.distancia(v.X, v.recta), 0) &&
+            prop(Plec.distancia(v.Y, v.recta), 0) &&
+            prop(esc([0, 1], v.X, v.Y), 0) &&
+            prop(esc(v.X, v.Y, [k, 0]), 0);
+        // I només hi cau amb l'arrel cúbica: la distància de B a la recta canvia de signe una sola vegada
+        let canvis = 0;
+        for (let t = 0.05; t < 4; t += 0.01)
+            if ((Abe.arrel(k, t).B[0] + k) * (Abe.arrel(k, t + 0.01).B[0] + k) < 0) canvis++;
+        if (bona && canvis === 1) arrels++;
+    }
+    eq('OX = ∛k, amb angles rectes a X i a Y, i una sola solució (k d’1 a 8)', arrels, 15);
+}
+
+suite('7. La capsa');
+{
+    const V = h => Capsa.volum(12, h);
+    eq('amb 12 cm: volums per a 1, 2, 3, 4 i 5 cm', [1, 2, 3, 4, 5].map(V).join(), '100,128,108,64,20');
+    let maxims = 0;
+    for (let s = 6; s <= 24; s += 0.5) {
+        const m = Capsa.millor(s);
+        let be = prop(s - 2 * m, 4 * m) && prop(Capsa.volum(s, Capsa.tradicional(s)) / Capsa.volum(s, m), 27 / 32);
+        for (let h = 0; h <= s / 2; h += s / 400) if (Capsa.volum(s, h) > Capsa.volum(s, m) + 1e-9) be = false;
+        if (be) maxims++;
+    }
+    eq('de 6 a 24 cm: el màxim és a h = s/6, la base fa 4h i la tradicional en té 27/32', maxims, 37);
+
+    // El paper és rígid i no s'estripa en cap moment del plegat
+    const PI = Math.PI,
+        dist = (p, q) => Math.hypot(...p.map((v, i) => v - q[i]));
+    let estats = 0,
+        bons = 0,
+        trencats = '';
+    for (const h of [1.5, 2, 3, 4.2])
+        for (let k = 0; k <= 60; k++) {
+            const fase = Math.floor(k / 12),
+                t = (k % 12) / 12,
+                st = [
+                    { vx: PI * t, vy: PI * t, w: 0, e: 0, f: 0 },
+                    { vx: PI * (1 - t), vy: PI, w: 0, e: 0, f: 0 },
+                    { vx: 0, vy: PI, w: (PI / 2) * t, e: 0, f: 0 },
+                    { vx: 0, vy: PI, w: PI / 2, e: (PI / 2) * t, f: 0 },
+                    { vx: 0, vy: PI, w: PI / 2, e: PI / 2, f: PI * t },
+                    Capsa.FETA,
+                ][fase];
+            const T = Capsa.trossos(12, h);
+            let be =
+                T.length === 29 &&
+                prop(
+                    T.reduce((s, x) => s + Plec.area(x.p), 0),
+                    288,
+                    1e-9
+                );
+            for (const x of T) {
+                const mig = [0, 1].map(i => x.p.reduce((s, q) => s + q[i], 0) / x.p.length),
+                    // vèrtexs, i també punts de dins: així es comprova la fórmula de cada tros
+                    pts = [...x.p, mig, ...x.p.map(q => [0, 1].map(i => q[i] + 0.3 * (mig[i] - q[i])))],
+                    on = pts.map(q => Capsa.lloc(q, 12, h, st));
+                for (let i = 0; i < pts.length; i++)
+                    for (let j = 0; j < i; j++)
+                        if (!prop(dist(on[i], on[j]), dist(pts[i], pts[j]), 1e-7)) {
+                            be = false;
+                            trencats = trencats || `h=${h}, pas ${k}, ${x.nom}`;
+                        }
+            }
+            estats++;
+            if (be) bons++;
+        }
+    ok(`${estats} moments del plegat amb quatre altures: els 29 trossos són rígids i units`, bons === estats, trencats);
+    const puntes = [
+        [12, 0],
+        [-12, 0],
+        [0, 12],
+        [0, -12],
+    ].map(q => Capsa.lloc(q, 12, 2.5, Capsa.FETA));
+    ok(
+        'acabada, les quatre puntes són al centre de la base',
+        puntes.every(q => Math.hypot(...q) < 1e-9)
+    );
+    const vora = Capsa.lloc([6, 1], 12, 2.5, Capsa.FETA);
+    ok('i la vora de dalt és a l’altura h', prop(vora[2], 2.5) && prop(vora[0], 3.5));
+}
+
 finish('MOTORS');

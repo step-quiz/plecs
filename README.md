@@ -24,30 +24,41 @@ other three.
 | `cinc-parts` | Cinc parts iguals, gairebé a ull | 4t ESO | Fujimoto's approximation: each fold halves the error | n odd: order of 2 mod n, period of 1/n in binary |
 | `vertex-pla` | Es pot plegar pla? | 3r ESO | Kawasaki: alternate angles add up to 180° | Maekawa: mountains and valleys differ by 2 |
 | `un-tall` | Un sol tall | 2n ESO | A triangle folded along its bisectors is cut with one cut | A square, with two folds |
+| `parabola` | La paràbola dels plecs | 1r Batxillerat | Folds that take a point of the edge to F are the tangents of a parabola | A circle instead of the edge: ellipse or hyperbola |
+| `triseccio` | Trisecar un angle | 1r Batxillerat | Abe's fold: two points onto two lines trisect an angle | The same fold finds cube roots |
+| `capsa` | La capsa de més volum | 2n Batxillerat | Masu box of any height: V(h) = h(12 − 2h)², maximum at h = 2 | The best box always has h = s/6, also without calculus |
 
 Four steps in every activity: **Plega** (a real sheet of paper; a button lets the student go on without it, and nothing is
 checked), **Mou** (the same fold on the screen: drag the vertex, see the lengths), **Per què?** (the question, hints one
 by one, then the reasoning) and **I si…?** (the generalisation, for older students).
 
-`fulls.html` is an A4 sheet to print for `vertex-pla`: four discs with four creases each. **Teacher's key: B and C fold
-flat; A and D do not (20° are missing).** The page does not say it.
+Sheets to print, one A4 page each, at real size:
+
+| Address | Activity | What it has |
+|---|---|---|
+| `fulls.html` | `vertex-pla` | Four discs with four creases each. **Teacher's key: B and C fold flat; A and D do not (20° are missing).** The page does not say it |
+| `fulls.html#parabola` | `parabola` | The line r with a mark every centimetre, and F at 4 cm |
+| `fulls.html#triseccio` | `triseccio` | A square of 16 cm with an angle at O, the line r at 4 cm, and B and A. **Teacher's key: the angle is 66°, so each part is 22°.** The page does not say it |
 
 ## Files
 
 | File | Role |
 |---|---|
-| `index.html`, `fulls.html` | The app, and the sheet to print |
+| `index.html`, `fulls.html` | The app, and the sheets to print |
 | `js/motor/plec.js` | One-fold engine: crease = perpendicular bisector, reflection, Haga lengths, several layers, seeded PRNG |
 | `js/motor/vertex.js` | Creases that meet at a point: does it close, folded state, mountain/valley assignment, the four discs |
 | `js/motor/tira.js` | Strip divided into n equal parts (Fujimoto) |
 | `js/motor/tall.js` | Triangle folded along its bisectors: rigid 3D motion of four sectors |
+| `js/motor/conica.js` | Folds that take a point of a line or of a circle to F: point of contact and envelope (the three conics) |
+| `js/motor/abe.js` | One fold that takes two points onto two lines: trisection and cube roots |
+| `js/motor/capsa.js` | Masu box of any height: volume, 29 facets and their rigid 3D motion |
 | `js/ui/textos.js` | **Every text the student reads**, one sentence per array item |
 | `js/ui/contextos.js` | When each text appears; shown only with `?frases=1` |
 | `js/ui/comu.js` | Helpers: write a text sentence by sentence, buttons, bets, sliders, counters, saved progress |
 | `js/ui/llenc.js` | The SVG board: drawing primitives and handles for finger, mouse and keyboard |
-| `js/activitats/punt-mitja.js` and the other six | One file per activity |
+| `js/activitats/punt-mitja.js` and the other nine | One file per activity |
 | `js/ui/app.js` | Router, home page, the four steps, hints, review mode |
-| `js/ui/fulls.js` | Draws `fulls.html` |
+| `js/ui/fulls.js` | Draws the three sheets of `fulls.html` |
 | `js/frases-web.js` | Sentence review (`?frases=1`): exact copy of the asset of the user's skill `artifact-revisio`. Do not edit |
 | `css/tokens.css`, `css/plecs.css`, `css/fulls.css` | Colours (light and dark), styles, print styles |
 
@@ -57,8 +68,10 @@ Saved in the browser (`localStorage`, nothing leaves the device): `plecs:v1:fets
 
 All texts are drafts until the user reviews them. He opens the site with `?frases=1`: each sentence gets a box, and
 «Copiar les frases» copies the changes as JSON. Addresses: `/?frases=1` (home and general buttons),
-`/?frases=1#punt-mitja`, `/?frases=1#punt-mitja-mou`…, `/fulls.html?frases=1`. Links inside the site keep the mode. The
-`id` of each change is its key in `js/ui/textos.js` (`punt-mitja.mou.p8.1` = second sentence of `mou.p8`). His wording is final.
+`/?frases=1#punt-mitja`, `/?frases=1#punt-mitja-mou`…, `/fulls.html?frases=1`, `/fulls.html?frases=1#parabola`… Links inside
+the site keep the mode. The `id` of each change is its key in `js/ui/textos.js` (`punt-mitja.mou.p8.1` = second sentence of
+`mou.p8`). His wording is final. What he has not sent yet lives only in his browser, tied to the key and to the original
+wording: do not rename keys or reword published sentences that he has not sent back.
 
 ## Tests
 
@@ -69,8 +82,8 @@ node tests/run-all.js
 ```
 
 Before delivering any change to `js/` or `css/`, also the browser test, which GitHub cannot run (needs Playwright and
-Chrome). It opens every screen at 320, 412 and 1280 px and completes all seven activities with real touch events and with
-the keyboard:
+Chrome). It opens every screen at 320, 412 and 1280 px, completes the ten activities with real touch events and with the
+keyboard, prints the three sheets and checks that every sentence can be reviewed in exactly one place:
 
 ```
 python3 tests/navegador.py
@@ -81,7 +94,8 @@ After changing any CSS or JS: `python3 tools/versio.py` (updates the `?v=` of th
 ## Uploading changes
 
 The user uploads a ZIP to `_uploads/` (GitHub → `_uploads/` → *Add file* → *Upload files*); the workflow
-`.github/workflows/unzip-upload.yml` extracts it at the root, commits it and launches the tests.
+`.github/workflows/unzip-upload.yml` extracts it at the root, commits it and launches the tests. A ZIP uploaded to the root
+of the repository works too. Files under `.github/` cannot travel in a ZIP: they are edited on GitHub's web page.
 
 <!-- atribucio-centre:inici -->
 

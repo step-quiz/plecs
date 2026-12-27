@@ -23,7 +23,7 @@
             lema: ['Un plec i una pregunta.'],
             intro: [
                 'Cada activitat comença amb un full de paper.',
-                'Després, a la pantalla, mous el mateix plec i busques què passa sempre i per què.',
+                'Després, a la pantalla, mous el mateix plec i observes què passa.',
             ],
             passos: { plega: 'Plega', mou: 'Mou', rao: 'Per què?', isi: 'I si…?' },
             totes: 'Totes les activitats',
@@ -35,6 +35,7 @@
             ensenya: 'Ensenya’m la raó',
             torna: 'Torna a començar',
             enllac: 'Fes el mateix triangle amb regle i compàs',
+            enllac12: 'Divideix un segment en tres parts iguals amb regle i compàs',
             feta: 'feta',
         },
 
@@ -232,7 +233,7 @@
         'equilater': {
             titol: 'El triangle equilàter',
             curs: 'Des de 2n d’ESO',
-            crida: ['Com pots fer un triangle equilàter sense regle, sense compàs i sense mesurar res?'],
+            crida: ['Com pots construir un triangle equilàter sense regle ni compàs?'],
             plega: {
                 p1: [
                     'Porta el costat dret d’un full quadrat sobre el costat esquerre, plega i desplega: el plec és la línia del mig.',
@@ -295,7 +296,7 @@
         'a4': {
             titol: 'El secret del full A4',
             curs: 'Des de 3r d’ESO',
-            crida: ['Un full A4 fa 21 cm × 29,7 cm.', 'Per què no fa 21 cm × 30 cm?'],
+            crida: ['Un full A4 fa 21 cm × 29,7 cm.', 'Per què no fa unes mides més senzilles, com 20 cm × 30 cm?'],
             plega: {
                 p1: ['Agafa dos fulls A4 iguals.'],
                 p2: ['En un dels fulls, porta el costat curt sobre el costat llarg i repassa bé el plec.'],
@@ -332,7 +333,7 @@
                         'Els fulls A4 estan fets amb aquesta mateixa proporció: el costat llarg fa √2 vegades el costat curt, arrodonit als mil·límetres.',
                         'Per això les dues llargades coincideixen.',
                     ],
-                    ['En canvi, en un full de 21 cm × 30 cm hi hauria més de 3 mm de diferència.'],
+                    ['En canvi, en un full de 20 cm × 30 cm hi hauria més d’1,7 cm de diferència.'],
                 ],
             },
             isi: {
@@ -435,7 +436,7 @@
             ],
             plega: {
                 p1: ['Imprimeix el full dels cercles i retalla’n els quatre.'],
-                p2: ['Abans de plegar, aposta: quins cercles creus que quedaran plans?'],
+                p2: ['Abans de plegar, endevina: quins cercles creus que quedaran plans?'],
                 p3: ['Plega cada cercle per les seves quatre línies a la vegada.'],
                 p4: ['Separa els cercles que queden plans dels altres.'],
                 imprimeix: 'Obre el full dels cercles',
@@ -597,15 +598,313 @@
             },
         },
 
+        'parabola': {
+            titol: 'La paràbola dels plecs',
+            curs: 'Des de 1r de Batxillerat',
+            crida: ['Tots els plecs són rectes.', 'Com poden dibuixar una corba?'],
+            plega: {
+                p1: ['Imprimeix el full i retalla’l per la recta r.'],
+                p2: ['Agafa la vora per una de les marques, porta-la fins al punt F, plega i desplega.'],
+                p3: ['Fes el mateix amb totes les marques.'],
+                p4: ['Repassa amb un llapis la corba que envolten els plecs.'],
+                imprimeix: 'Obre el full de la paràbola',
+                sense: [
+                    'Si no el pots imprimir, marca un punt F a 4 cm de la vora de baix d’un full, al mig.',
+                    'Després, fes una marca a la vora cada centímetre.',
+                ],
+            },
+            mou: {
+                inici: ['Arrossega el punt Q per la vora de baix.', 'El plec sempre porta el punt Q fins al punt F.'],
+                plecs: ['Cada plec deixa una línia al paper.', 'Continua fins que hagis recorregut tota la vora.'],
+                pregunta: [
+                    'Els plecs envolten una paràbola, i cada plec la toca en un sol punt.',
+                    'Mou el punt Q i observa el plec: on toca la paràbola?',
+                ],
+                mig: 'Al punt mitjà del plec',
+                prop: 'Al punt del plec més proper al punt F',
+                sobre: 'Just a sobre del punt Q',
+                no_mig: [
+                    'Encara no.',
+                    'Porta el punt Q a un extrem de la vora: el plec toca la paràbola lluny del seu punt mitjà.',
+                ],
+                no_prop: [
+                    'Encara no.',
+                    'El punt del plec més proper al punt F és el punt mitjà del segment FQ.',
+                    'Tots aquests punts mitjans són sobre una recta, no sobre la paràbola.',
+                ],
+                fet: [
+                    'Fet! El plec toca la paràbola al punt T, que és just a sobre del punt Q.',
+                    'Mou el punt Q i observa com el punt T recorre la corba.',
+                ],
+            },
+            rao: {
+                pregunta: ['Per què tots els plecs són tangents a la mateixa paràbola?'],
+                pistes: [
+                    [
+                        'El plec és la mediatriu del segment FQ.',
+                        'Per tant, tots els punts del plec són a la mateixa distància del punt F que del punt Q.',
+                    ],
+                    [
+                        'El punt T és just a sobre del punt Q: el segment TQ és perpendicular a la vora.',
+                        'Per tant, TQ és la distància del punt T a la vora.',
+                    ],
+                ],
+                passos: [
+                    [
+                        'El punt T compleix TF = TQ, i TQ és la seva distància a la vora.',
+                        'Per tant, T és un punt de la paràbola que té el focus al punt F i la vora com a directriu.',
+                    ],
+                    [
+                        'Qualsevol altre punt X del plec compleix XF = XQ, però XQ no és perpendicular a la vora.',
+                        'Per tant, el punt X és més a prop de la vora que del punt F, i no és de la paràbola.',
+                    ],
+                    [
+                        'El plec toca la paràbola al punt T, i tots els altres punts del plec queden a fora.',
+                        'Per tant, és la recta tangent a la paràbola al punt T.',
+                    ],
+                    [
+                        'El plec també és la bisectriu de l’angle FTQ.',
+                        'Per això, un raig perpendicular a la vora que rebota a la paràbola sempre va a parar al punt F: així funciona una antena parabòlica.',
+                    ],
+                ],
+            },
+            isi: {
+                intro: [
+                    'Ara el punt Q no recorre una recta, sinó una circumferència de centre O.',
+                    'Mou el punt F: quines corbes envolten els plecs?',
+                ],
+                centre: ['El punt F és al centre.', 'Els plecs envolten una circumferència que té la meitat del radi.'],
+                dins: ['El punt F és dins del cercle.', 'Els plecs envolten una el·lipse de focus O i F.'],
+                sobre: ['El punt F és sobre la circumferència.', 'Tots els plecs passen pel punt O.'],
+                fora: ['El punt F és fora del cercle.', 'Els plecs envolten una hipèrbola de focus O i F.'],
+                fet: [
+                    'Fet! Si el punt F és dins del cercle, surt una el·lipse.',
+                    'En canvi, si és fora, surt una hipèrbola.',
+                ],
+                regla1: ['Cada plec toca la corba en un punt T de la recta OQ, i TF = TQ.'],
+                regla2: [
+                    'Si el punt F és dins del cercle, TO + TF = TO + TQ, que és el radi.',
+                    'Com que la suma és constant, la corba és una el·lipse.',
+                ],
+                regla3: [
+                    'Si el punt F és fora del cercle, la diferència entre TO i TF és el radi.',
+                    'Com que la diferència és constant, la corba és una hipèrbola.',
+                ],
+            },
+        },
+
+        'triseccio': {
+            titol: 'Trisecar un angle',
+            curs: 'Des de 1r de Batxillerat',
+            crida: [
+                'Amb regle i compàs no es poden dividir tots els angles en tres parts iguals.',
+                'Com ho pots fer amb un plec?',
+            ],
+            plega: {
+                p1: ['Imprimeix el full i retalla el quadrat.', 'Marca també per darrere els punts A i B de la vora.'],
+                p2: [
+                    'Plega el full de manera que el vèrtex O caigui sobre la recta r i, a la vegada, el punt A caigui sobre el costat de l’angle.',
+                ],
+                p3: ['Sense desplegar, marca al full on han caigut el vèrtex O i el punt B.'],
+                p4: [
+                    'Desplega el full i uneix el vèrtex O amb cada una de les dues marques.',
+                    'Mesura els tres angles amb un transportador.',
+                ],
+                imprimeix: 'Obre el full de l’angle',
+                sense: [
+                    'Si no el pots imprimir, copia el dibuix en un quadrat de 16 cm.',
+                    'L’angle ha de fer entre 45° i 90°.',
+                ],
+                sense2: [
+                    'El punt B és a 4 cm del vèrtex O, i el punt A és a 8 cm.',
+                    'La recta r surt del punt B i és paral·lela a la vora de baix.',
+                ],
+            },
+            mou: {
+                inici: [
+                    'Porta el vèrtex O fins a la recta r.',
+                    'Després, mou-lo per la recta i busca el plec que també porta el punt A sobre el costat de l’angle.',
+                ],
+                busca: [
+                    'El vèrtex O ja és sobre la recta r.',
+                    'En canvi, el punt A encara no és sobre el costat de l’angle.',
+                ],
+                hi_es: [
+                    'Aquest plec porta el vèrtex O sobre la recta r i, a la vegada, el punt A sobre el costat de l’angle.',
+                    'Deixa anar el punt i el full es desplegarà.',
+                ],
+                fet: [
+                    'Fet! Un sol plec ha portat dos punts sobre dues rectes.',
+                    'Les rectes que van del vèrtex O als punts P i M divideixen l’angle de {a}° en tres angles de {t}°.',
+                ],
+                altre: 'Un altre angle',
+            },
+            rao: {
+                pregunta: ['Per què els tres angles són iguals?'],
+                pistes: [
+                    [
+                        'El plec és un eix de simetria: porta els punts O, B i A als punts P, M i N, en aquest ordre.',
+                        'Com que OB = BA, el punt M és el punt mitjà del segment PN.',
+                    ],
+                    [
+                        'El triangle OBP té un angle recte al vèrtex B.',
+                        'El seu simètric és el triangle PMO: per tant, també té un angle recte al vèrtex M.',
+                    ],
+                ],
+                passos: [
+                    [
+                        'La recta OM és perpendicular al segment PN i passa pel seu punt mitjà.',
+                        'Per tant, els triangles OMN i OMP són iguals, i els dos angles de dalt també.',
+                    ],
+                    ['Els triangles OBP i PMO són simètrics.', 'Per tant, l’angle MOP és igual que l’angle BPO.'],
+                    [
+                        'La recta r és paral·lela a la vora de baix: per això l’angle BPO és igual que l’angle de baix.',
+                        'Per tant, els tres angles són iguals.',
+                    ],
+                    [
+                        'En canvi, amb regle i compàs no es pot dividir en tres parts iguals, per exemple, un angle de 60°.',
+                        'Això està demostrat: no és que encara no s’hagi trobat la manera.',
+                    ],
+                ],
+            },
+            isi: {
+                intro: [
+                    'Ara el plec ha de portar el punt A sobre la recta r i el punt B sobre la recta s.',
+                    'Arrossega el punt A per la recta r.',
+                ],
+                busca: ['El punt A ja és sobre la recta r.', 'En canvi, el punt B encara no és sobre la recta s.'],
+                fet: ['Fet! Si OA fa 1 i OB fa {k}, llavors OX = ∛{k} {v}.'],
+                llargada: 'Llargada de OB',
+                regla1: [
+                    'El plec és perpendicular als segments que uneixen cada punt amb el seu simètric.',
+                    'Per això hi ha un angle recte al punt X i un altre al punt Y.',
+                ],
+                regla2: [
+                    'Per tant, els triangles rectangles OAX, OXY i OYB són semblants.',
+                    'Si OA = 1 i OX = t, llavors OY = t² i OB = t³.',
+                    'Així, el plec troba l’arrel cúbica de OB.',
+                ],
+                regla3: [
+                    'Un cub d’aresta ∛2 té el doble de volum que un cub d’aresta 1.',
+                    'Amb regle i compàs no es pot construir un segment de llargada ∛2.',
+                    'En canvi, amb un plec sí.',
+                ],
+            },
+        },
+
+        'capsa': {
+            titol: 'La capsa de més volum',
+            curs: 'Des de 2n de Batxillerat',
+            crida: ['Amb un full quadrat pots plegar capses d’altures diferents.', 'Quina té més volum?'],
+            plega: {
+                p1: [
+                    'Retalla un quadrat de 17 cm de costat i porta els quatre vèrtexs al centre.',
+                    'Surt un quadrat d’uns 12 cm de costat.',
+                ],
+                p2: [
+                    'Tria una altura d’entre 1 cm i 4 cm.',
+                    'Plega cada costat cap endins a aquesta distància de la vora, repassa bé el plec i desplega’l.',
+                ],
+                p3: [
+                    'Obre dos vèrtexs oposats i posa dretes les parets dels altres dos costats.',
+                    'Després, aixeca els dos extrems, doblega’ls cap a dins i torna a portar les puntes al centre.',
+                ],
+                p4: ['Omple la capsa d’arròs i compara-la amb capses d’altures diferents: a quina n’hi cap més?'],
+            },
+            mou: {
+                inici: ['Arrossega el plec per canviar l’altura de la capsa.', 'Busca la que té més volum.'],
+                viu: ['Altura: {h}.', 'Base: {b} × {b}.', 'Volum: {v}.'],
+                tria: 'Aquesta és la de més volum',
+                petita: ['Encara no.', 'Hi ha una capsa amb menys altura que té més volum.'],
+                gran: ['Encara no.', 'Hi ha una capsa amb més altura que té més volum.'],
+                fet: [
+                    'Fet! La capsa de 2 cm d’altura té un volum de 128 cm³, el màxim.',
+                    'En canvi, la capsa tradicional japonesa fa 3 cm d’altura i té un volum de 108 cm³, aproximadament el 84 % del màxim.',
+                ],
+                tradicional: 'tradicional',
+                maxim: 'màxim',
+                altura: 'altura (cm)',
+                volum: 'volum (cm³)',
+            },
+            rao: {
+                pregunta: ['Per què el volum màxim és el de la capsa de 2 cm d’altura?'],
+                pistes: [
+                    [
+                        'Escriu el volum en funció de l’altura h.',
+                        'Si l’altura creix, la base es fa petita: cada costat perd una llargada h a cada banda.',
+                    ],
+                    [
+                        'Quan tinguis la funció V(h), deriva-la i resol l’equació V′(h) = 0.',
+                        'Recorda que l’altura ha de ser entre 0 cm i 6 cm.',
+                    ],
+                ],
+                passos: [
+                    [
+                        'La base és un quadrat de costat 12 − 2h.',
+                        'Per tant, V(h) = h · (12 − 2h)² = 4h³ − 48h² + 144h.',
+                    ],
+                    [
+                        'La derivada és V′(h) = 12h² − 96h + 144 = 12 · (h − 2) · (h − 6).',
+                        'Per tant, V′(h) = 0 quan h = 2 o quan h = 6.',
+                    ],
+                    [
+                        'La derivada és positiva entre 0 i 2, i negativa entre 2 i 6.',
+                        'Per tant, la funció V(h) és creixent fins a h = 2 i decreixent després: el màxim és a h = 2.',
+                    ],
+                ],
+            },
+            isi: {
+                pregunta: [
+                    'I si el quadrat fa 18 cm de costat en lloc de 12 cm?',
+                    'Quina altura té la capsa de més volum?',
+                ],
+                dos: '2 cm',
+                tres: '3 cm',
+                quatre: '4,5 cm',
+                no_dos: ['Encara no.', 'Amb 2 cm d’altura el volum és de 392 cm³, i n’hi ha una que en té més.'],
+                no_quatre: ['Encara no.', 'Amb 4,5 cm d’altura el volum és de 364,5 cm³, i n’hi ha una que en té més.'],
+                fet: [
+                    'Fet! L’altura és de 3 cm, la sisena part del costat del quadrat, igual que abans.',
+                    'El costat de la base sempre fa quatre vegades l’altura.',
+                ],
+                costat: 'Costat del quadrat',
+                viu: ['Si el quadrat fa {s}, la capsa de més volum té una altura de {h} i un volum de {v}.'],
+                regla1: [
+                    'Pots trobar-ho sense derivar.',
+                    'Si el costat del quadrat fa s i l’altura fa h, els nombres 4h, s − 2h i s − 2h sempre sumen 2s.',
+                    'El seu producte és quatre vegades el volum.',
+                ],
+                regla2: [
+                    'Si la suma de tres nombres positius és fixa, el producte és màxim quan tots tres són iguals.',
+                    'Per tant, 4h = s − 2h, és a dir, h = s/6.',
+                ],
+            },
+        },
+
         'fulls': {
             titol: 'Es pot plegar pla?',
             instruccions: [
                 'Retalla els quatre cercles.',
-                'Abans de plegar, aposta: quins creus que quedaran plans?',
+                'Abans de plegar, endevina: quins d’ells creus que quedaran plans?',
                 'Després, plega cada cercle per les seves quatre línies a la vegada.',
             ],
             imprimeix: 'Imprimeix',
             torna: 'Torna a l’activitat',
+            parabola: {
+                titol: 'La paràbola dels plecs',
+                instruccions: [
+                    'Retalla el full per la recta r.',
+                    'Agafa la vora per una marca, porta-la fins al punt F, plega i desplega.',
+                    'Fes el mateix amb totes les marques.',
+                ],
+            },
+            triseccio: {
+                titol: 'Trisecar un angle',
+                instruccions: [
+                    'Retalla el quadrat i marca també per darrere els punts A i B.',
+                    'Plega’l de manera que el vèrtex O caigui sobre la recta r i, a la vegada, el punt A caigui sobre el costat de l’angle.',
+                ],
+            },
         },
     };
 });

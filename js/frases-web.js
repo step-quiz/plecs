@@ -7,7 +7,7 @@
  *   data-frase="pistes.91.1"   on the element that holds ONE sentence; the key says where it lives in the source (preferred)
  *   data-frase-font="…"        its source text, when the screen shows something else ($formula$, [name] for what the program fills in)
  *   data-auto="main"           on this <script> (or data-frases-auto on <html>): splits by itself every text inside that selector
- *   data-sense-frases          on any element: nothing inside it is reviewed
+ *   data-sense-frases          on any element: nothing inside it is reviewed, not even what has data-frase
  */
 (() => {
   "use strict";
@@ -26,6 +26,8 @@
 
   /* ---- Text ---- */
   const net = (s) => s.replace(/\s+/g, " ").trim();
+  /* The same wording once typeset: ’ for ', «» for "", × for x, m² for m^2, 3 cm for 3cm. Commas and full stops still count. */
+  const nus = (s) => s.replace(/×/g, "x").replace(/[’‘´`]/g, "'").replace(/[«»“”]/g, '"').normalize("NFKC").replace(/[\s^]/g, "");
   const lletres = (s) => /\p{L}{2}/u.test(s);
   const empremta = (s) => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
   const propi = (n) => [...n.childNodes].some((c) => c.nodeType === 3 && lletres(c.data));
@@ -101,9 +103,10 @@
     const text = frases.map((f) => f.text).join("\n"), abans = caixes.get(e);
     if (abans) { if (abans.text === text && abans.hosts.every((h) => h.isConnected)) return; abans.hosts.forEach((h) => h.oblida()); }
     const q = llegeix(); let surt = false;
-    for (const f of frases) { // a change that is already on the site leaves the list by itself
-      if (q[f.id] && q[f.id].nou === f.text) { delete q[f.id]; surt = true; }
-      if (f.auto) for (const k in q) if (k.startsWith("auto:") && q[k].nou === f.text) { delete q[k]; surt = true; }
+    for (const f of frases) { // a change that is already on the site, even typeset, leaves the list by itself
+      const fet = (c) => c.nou === f.text || (c.original !== f.text && nus(c.nou) === nus(f.text));
+      if (q[f.id] && fet(q[f.id])) { delete q[f.id]; surt = true; }
+      if (f.auto) for (const k in q) if (k.startsWith("auto:") && fet(q[k])) { delete q[k]; surt = true; }
     }
     if (surt) escriu(q);
     const hosts = frases.map(caixa);
@@ -121,6 +124,7 @@
     a.after(...hosts);
   }
   const visible = (e) => e.isConnected && e.getClientRects().length > 0;
+  const revisable = (e) => visible(e) && !e.closest("[data-sense-frases]");
   function blocs(arrel) {
     const r = new Set(), w = document.createTreeWalker(arrel, NodeFilter.SHOW_TEXT);
     while (w.nextNode()) {
@@ -132,10 +136,10 @@
     return r;
   }
   function escaneja() {
-    for (const [e, c] of caixes) if (!visible(e)) { c.hosts.forEach((h) => h.oblida()); caixes.delete(e); }
+    for (const [e, c] of caixes) if (!revisable(e)) { c.hosts.forEach((h) => h.oblida()); caixes.delete(e); }
     for (const e of document.querySelectorAll("[data-frase]")) {
       const text = net(e.dataset.fraseFont || font(e, false));
-      if (text && visible(e)) tracta(e, [{ id: e.dataset.frase, text }]);
+      if (text && revisable(e)) tracta(e, [{ id: e.dataset.frase, text }]);
     }
     if (AUTO) for (const a of document.querySelectorAll(AUTO)) for (const e of blocs(a)) {
       const f = talla(net(font(e, true))).filter(lletres).map((text) => ({ id: "auto:" + empremta(text), text, auto: true }));
@@ -176,7 +180,7 @@
   addEventListener("storage", (e) => { if (e.key === CLAU) { pintaBarra(); for (const s of perClau.values()) for (const f of s) f(); } });
   const comenca = () => {
     document.body.prepend(barra); pintaBarra(); escaneja();
-    ull.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "style", "hidden", "open", "data-frase", "data-frase-font"] });
+    ull.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "style", "hidden", "open", "data-frase", "data-frase-font", "data-sense-frases"] });
   };
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", comenca); else comenca();
 })();

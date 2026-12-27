@@ -22,7 +22,10 @@
             return o && o[k];
         }, T);
     }
-    /** Hi posa els valors, i espais que no es trenquen: «16 cm» i «16 − x» van sempre a la mateixa línia. */
+    /**
+     * Hi posa els valors, i evita que la línia es trenqui pel mig de «16 cm», «16 − x», «la recta r» o «V′(h)»
+     * (aquí, amb un caràcter invisible: per això diu() en desa la font per a la revisió de frases).
+     */
     function omple(s, valors) {
         return s
             .replace(/\{(\w+)\}/g, function (m, k) {
@@ -30,7 +33,9 @@
             })
             .replace(/≈ /g, '≈\u00a0')
             .replace(/([\d)²³]) (?=(cm|mm|%)(?![a-zà-ÿ]))/g, '$1\u00a0')
-            .replace(/ ([·×−+:]) /g, '\u00a0$1\u00a0');
+            .replace(/ ([·×−+:]) /g, '\u00a0$1\u00a0')
+            .replace(/(recta|punts?|vèrtexs?|altura|angle|centre|funció) ([A-Zrsh])(?![\wà-ÿ])/g, '$1\u00a0$2')
+            .replace(/′\(/g, '′\u2060(');
     }
     /** El text d'una clau, en una sola cadena. */
     function text(clau, valors) {
@@ -57,7 +62,7 @@
             var s = el('span', '', e, omple(f, valors));
             if (!revisa) return;
             s.dataset.frase = Array.isArray(frases) ? clau + '.' + i : clau;
-            if (/\{\w+\}/.test(f)) s.dataset.fraseFont = f;
+            if (/\{\w+\}|′\(/.test(f)) s.dataset.fraseFont = f;
         });
         return e;
     }
@@ -71,15 +76,13 @@
         return b;
     }
 
-    /** Un nombre amb coma: «6 cm», o «≈ 10,7 cm» si no és un nombre exacte de mil·límetres. */
+    /** Un nombre amb coma i punt als milers: «6 cm», «1.024 cm³», o «≈ 10,7 cm» si no és exacte amb aquests decimals. */
     function coma(v, unitat, decimals) {
         var d = Math.pow(10, decimals === undefined ? 1 : decimals),
-            r = Math.round(v * d) / d;
-        return (
-            (Math.abs(r - v) < 1e-9 ? '' : '≈\u00a0') +
-            String(r).replace('.', ',') +
-            (unitat === undefined ? '\u00a0cm' : unitat)
-        );
+            r = Math.round(v * d) / d,
+            t = String(r).split('.');
+        t[0] = t[0].replace(/\B(?=(\d{3})+$)/g, '.');
+        return (Math.abs(r - v) < 1e-9 ? '' : '≈\u00a0') + t.join(',') + (unitat === undefined ? '\u00a0cm' : unitat);
     }
 
     /**

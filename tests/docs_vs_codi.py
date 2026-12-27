@@ -50,7 +50,8 @@ for i, titol, curs in files:
     comprova(m, f'js/ui/textos.js: no trobo {i}')
     if m:
         comprova(m.group(1) == titol.strip(), f'README.md: {i} es diu «{m.group(1)}», no «{titol.strip()}»')
-        comprova(m.group(2) == f'Des de {curs.strip().replace(" ESO", " d’ESO")}', f'README.md: el curs de {i} és «{m.group(2)}»')
+        ple = curs.strip().replace(' ESO', ' d’ESO').replace(' Batxillerat', ' de Batxillerat')
+        comprova(m.group(2) == f'Des de {ple}', f'README.md: el curs de {i} és «{m.group(2)}»')
 
 # 3. Desat
 claus = set(re.findall(r"'(plecs:v1:\w+)'", llegeix('js/ui/comu.js')))

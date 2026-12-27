@@ -467,6 +467,11 @@ p {
     stroke-width: 0.1;
     stroke-dasharray: 0.2 0.3;
 }
+/* Damunt del paper, que és clar als dos temes */
+.full .guia.dins,
+.full .marca.dins {
+    stroke: #64748b;
+}
 .full .radi {
     stroke: #c2410c;
     stroke-width: 0.24;
@@ -599,6 +604,52 @@ p {
     stroke: #dc2626;
     stroke-width: 0.2;
     stroke-dasharray: 0.7 0.4;
+}
+
+/* La paràbola, la trisecció i la capsa */
+.full .plec-fi {
+    stroke: #0f766e;
+    stroke-width: 0.06;
+    stroke-opacity: 0.75;
+}
+.full .plec-fi.fosc {
+    stroke: #1e293b;
+    stroke-opacity: 0.45;
+}
+.full .corba {
+    stroke: #c2410c;
+    stroke-width: 0.2;
+}
+.full .revers.fi,
+.full .cara.fi {
+    fill-opacity: 0.72;
+}
+.full .recta-r {
+    stroke: #1d4ed8;
+    stroke-width: 0.13;
+}
+.full .costat {
+    stroke: var(--vora-paper);
+    stroke-width: 0.16;
+}
+.full .eix {
+    stroke: var(--t-rastre);
+    stroke-width: 0.1;
+}
+.full .plec-capsa {
+    stroke: #c2410c;
+    stroke-width: 0.13;
+}
+.full .base {
+    fill: #ffffff;
+    fill-opacity: 0.3;
+}
+.full .tros {
+    stroke-width: 0.045;
+}
+.full .llum {
+    fill: #0b1220;
+    stroke: none;
 }
 
 /* Lletres */

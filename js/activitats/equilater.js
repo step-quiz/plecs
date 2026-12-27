@@ -79,7 +79,7 @@
                 L.paper(FULL, B, g ? p : null);
                 mig(L);
                 if (g) {
-                    L.arc(A, c, 0, 90, 'guia');
+                    L.arc(A, c, 0, 90, 'guia dins');
                     L.pol([A, B, p], 'triangle');
                     L.txt([c / 2, -1.1], '16 cm');
                     var m = L.polar(A, c / 2, g);
