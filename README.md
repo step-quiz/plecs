@@ -40,11 +40,15 @@ Sheets to print, one A4 page each, at real size:
 | `fulls.html#parabola` | `parabola` | The line r with a mark every centimetre, and F at 4 cm |
 | `fulls.html#triseccio` | `triseccio` | A square of 16 cm with an angle at O, the line r at 4 cm, and B and A. **Teacher's key: the angle is 66°, so each part is 22°.** The page does not say it |
 
+`guia.html` is the teacher's guide: a cover page and one A4 page per activity with material, time, solutions and what to watch
+for, plus an empty box for notes on paper. It has the solutions, so **no student page links to it** and it carries `noindex`.
+The minutes are estimates that nobody has tried in class.
+
 ## Files
 
 | File | Role |
 |---|---|
-| `index.html`, `fulls.html` | The app, and the sheets to print |
+| `index.html`, `fulls.html`, `guia.html` | The app, the sheets to print and the teacher's guide |
 | `js/motor/plec.js` | One-fold engine: crease = perpendicular bisector, reflection, Haga lengths, several layers, seeded PRNG |
 | `js/motor/vertex.js` | Creases that meet at a point: does it close, folded state, mountain/valley assignment, the four discs |
 | `js/motor/tira.js` | Strip divided into n equal parts (Fujimoto) |
@@ -54,13 +58,14 @@ Sheets to print, one A4 page each, at real size:
 | `js/motor/capsa.js` | Masu box of any height: volume, 29 facets and their rigid 3D motion |
 | `js/ui/textos.js` | **Every text the student reads**, one sentence per array item |
 | `js/ui/contextos.js` | When each text appears; shown only with `?frases=1` |
+| `js/ui/textos-guia.js`, `js/ui/guia.js` | Texts of the teacher's guide (with the solutions) and its renderer |
 | `js/ui/comu.js` | Helpers: write a text sentence by sentence, buttons, bets, sliders, counters, saved progress |
 | `js/ui/llenc.js` | The SVG board: drawing primitives and handles for finger, mouse and keyboard |
 | `js/activitats/punt-mitja.js` and the other nine | One file per activity |
 | `js/ui/app.js` | Router, home page, the four steps, hints, review mode |
 | `js/ui/fulls.js` | Draws the three sheets of `fulls.html` |
 | `js/frases-web.js` | Sentence review (`?frases=1`): exact copy of the asset of the user's skill `artifact-revisio`. Do not edit |
-| `css/tokens.css`, `css/plecs.css`, `css/fulls.css` | Colours (light and dark), styles, print styles |
+| `css/tokens.css`, `css/plecs.css`, `css/fulls.css`, `css/guia.css` | Colours (light and dark), styles, print styles |
 
 Saved in the browser (`localStorage`, nothing leaves the device): `plecs:v1:fets`, the steps already done.
 
@@ -68,10 +73,11 @@ Saved in the browser (`localStorage`, nothing leaves the device): `plecs:v1:fets
 
 All texts are drafts until the user reviews them. He opens the site with `?frases=1`: each sentence gets a box, and
 «Copiar les frases» copies the changes as JSON. Addresses: `/?frases=1` (home and general buttons),
-`/?frases=1#punt-mitja`, `/?frases=1#punt-mitja-mou`…, `/fulls.html?frases=1`, `/fulls.html?frases=1#parabola`… Links inside
-the site keep the mode. The `id` of each change is its key in `js/ui/textos.js` (`punt-mitja.mou.p8.1` = second sentence of
-`mou.p8`). His wording is final. What he has not sent yet lives only in his browser, tied to the key and to the original
-wording: do not rename keys or reword published sentences that he has not sent back.
+`/?frases=1#punt-mitja`, `/?frases=1#punt-mitja-mou`…, `/fulls.html?frases=1`, `/fulls.html?frases=1#parabola`…,
+`/guia.html?frases=1`. Links inside the site keep the mode. The `id` of each change is its key in `js/ui/textos.js`
+(`punt-mitja.mou.p8.1` = second sentence of `mou.p8`) or, if it starts with `guia.`, in `js/ui/textos-guia.js`. His wording
+is final. What he has not sent yet lives only in his browser, tied to the key and to the original wording: do not rename
+keys or reword published sentences that he has not sent back.
 
 ## Tests
 
@@ -83,7 +89,8 @@ node tests/run-all.js
 
 Before delivering any change to `js/` or `css/`, also the browser test, which GitHub cannot run (needs Playwright and
 Chrome). It opens every screen at 320, 412 and 1280 px, completes the ten activities with real touch events and with the
-keyboard, prints the three sheets and checks that every sentence can be reviewed in exactly one place:
+keyboard, prints the three sheets and the teacher's guide, and checks that every sentence can be reviewed in exactly one
+place:
 
 ```
 python3 tests/navegador.py

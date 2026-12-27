@@ -32,6 +32,7 @@ Static web (`plecs.step-quiz.net`). Catalan UI, students aged 13–18. English d
 | `js/ui/comu.js` | `Comu.diu(el, 'id.step.key', values)` writes one `<span data-frase="key.n">` per sentence; `{x}` placeholders; no line break inside «16 cm», «16 − x», «la recta r» or «V′(h)» (the last one with an invisible U+2060, so the source goes to `data-frase-font`). Nothing is marked inside `[data-sense-frases]`. `aposta` = question with options: wrong → `diu` of that option, right → removes the options and calls back. |
 | `js/ui/llenc.js` | `Llenc.munta(svg, box)` → `L`: `pol, trenc, lin, cercle, arc, sector, txt, paper, anima, agafador, toca, situa, neteja`. `neteja()` clears the drawing but not the handles. Pointer events are listened on the whole SVG; the nearest handle within 54 px is grabbed and keeps its offset to the finger; a movement under 4 px is a tap. |
 | `js/ui/app.js` | Router by `location.hash`; review mode by `?frases=1`. |
+| `js/ui/guia.js` | Teacher's guide. Reuses the figure of «Per què?» with every hint open (`DIBUIX` = the two exceptions) and `MINUTS` = estimated minutes per step. Print: `.fitxa` = one A4 page, the rest of the page is a box for notes. |
 | `js/ui/fulls.js` | `FULLS[hash] = { clau, torna, pinta }`: keys of the texts, activity to go back to, drawing. One A4 page each; one unit of the drawing is 1 cm on paper (`css/fulls.css` fixes the width in mm). |
 
 ## Engines (pure, no DOM, dual export)
@@ -72,6 +73,9 @@ Static web (`plecs.step-quiz.net`). Catalan UI, students aged 13–18. English d
 
 ## Texts and review mode
 - `js/ui/textos.js` is data only: activity → step → key → array of sentences. `rao` = `{pregunta, pistes[], passos[]}`.
+- `js/ui/textos-guia.js` is the same for the teacher's guide, and hangs from `Textos.guia` in the browser:
+  activity → `mates, material, solucions{plega, mou, rao, isi}, observa[]`. A separate file so that the students' page does not
+  load the solutions.
 - `?frases=1`: «Plega» and «Per què?» are reviewed in place (everything open); under «Mou» and «I si…?» a list shows every
   text of the step with the moment when it appears (`js/ui/contextos.js`). Titles and summaries are reviewed on the home
   page only. Each sentence can be reviewed in exactly one place.
@@ -81,9 +85,10 @@ Static web (`plecs.step-quiz.net`). Catalan UI, students aged 13–18. English d
 - `tests/motors.test.js`: layers, Kawasaki/Maekawa on 3,000 random vertices, n ≤ 199 for the strip, 500 random triangles
   (rigid, joined, collinear sides), the four discs, 2,000 folds tangent to the parabola, constant sum or difference for the
   other conics, trisection from 0.1° to 90°, cube roots, and the box (volumes, maximum, rigid and joined facets).
+- `tests/guia.test.js`: every number of the teacher's solutions, recomputed with the engines.
 - `tests/repo.test.js`: cited files, script order, forbidden APIs, banners, texts (≤ 40 words, quotes, one sentence per item,
   contexts, missing keys), licence, CSP, workflows.
 - `tests/docs_vs_codi.py`: README table, routes, storage key and teacher's key against the code.
 - `tests/navegador.py` (manual, Playwright): 41 screens × 3 sizes, ten activities by touch at 412 and 320 px, keyboard,
-  labels inside the drawing, controls ≥ 44 px, with `window.claude` defined; the three sheets (one page each); with
-  `?frases=1`, every sentence in exactly one place.
+  labels inside the drawing, controls ≥ 44 px, with `window.claude` defined; the three sheets (one page each)
+  and the teacher's guide (cover + one page per activity, nothing cut); with `?frases=1`, every sentence in exactly one place.

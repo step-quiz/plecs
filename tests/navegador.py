@@ -3,9 +3,9 @@
 PROJECTE: plecs (Step Quiz, vanilla JS)
 FITXER: tests/navegador.py
 ROL: Prova el web en un Chrome de debò: totes les pantalles, el dit, el teclat,
-     els textos del dibuix, els fulls per imprimir i la revisió de frases. No és a
-     tests/run-all.js, perquè GitHub no hi té Playwright: s'executa a mà abans de
-     lliurar cap canvi de js/ o css/.
+     els textos del dibuix, els fulls per imprimir, la guia per al professorat i la
+     revisió de frases. No és a tests/run-all.js, perquè GitHub no hi té Playwright:
+     s'executa a mà abans de lliurar cap canvi de js/ o css/.
      El DIT va amb esdeveniments tàctils reals (CDP). Amb el ratolí simulat no es
      veia que Chrome desplaçava la pàgina en lloc de moure el punt (27/12/2026).
 ÚS: python3 tests/navegador.py [--captures CARPETA]
@@ -372,10 +372,38 @@ def fulls(nav):
         p.close()
 
 
+def guia(nav):
+    """La guia per al professorat: a la pantalla, i al paper amb un full A4 per activitat i la portada."""
+    for ample, alt, tema in ((320, 640, 'light'), (412, 780, 'dark'), (1280, 800, 'light')):
+        m = Mobil(nav, ample, alt, tema)
+        m.on = 'guia.html'
+        m.p.goto((ARREL / 'guia.html').as_uri() + '#capsa')
+        m.p.wait_for_timeout(200)
+        m.mira()
+        ok(m.p.evaluate("Math.abs(document.getElementById('capsa').getBoundingClientRect().top)") < alt, 'guia.html#capsa no va a la fitxa')
+        m.c.close()
+    for tema in ('light', 'dark'):
+        c = nav.new_context(color_scheme=tema)
+        p = c.new_page()
+        p.goto((ARREL / 'guia.html').as_uri())
+        p.wait_for_timeout(200)
+        pagines = len(re.findall(rb'/Type\s*/Page\b(?!s)', p.pdf(prefer_css_page_size=True)))
+        ok(pagines == len(IDS) + 1, f'guia.html ({tema}): {pagines} pàgines, i n’hi ha d’haver {len(IDS) + 1}')
+        # Cap fitxa no pot ser més alta que el seu full: el text que sobra quedaria tapat
+        p.emulate_media(media='print', color_scheme=tema)
+        p.set_viewport_size({'width': 695, 'height': 1000})  # 184 mm
+        p.wait_for_timeout(100)
+        plenes = p.evaluate('''() => [...document.querySelectorAll('.fitxa')]
+            .filter(f => f.scrollHeight > f.clientHeight + 1 || (f.querySelector('.notes') && f.querySelector('.notes').offsetHeight < 60))
+            .map(f => f.id || 'portada')''')
+        ok(not plenes, f'guia.html ({tema}): fitxes que no caben en un full o no deixen lloc per a notes: {plenes}')
+        c.close()
+
+
 def frases(nav):
-    """Amb ?frases=1, cada frase de js/ui/textos.js es pot revisar en un sol lloc."""
+    """Amb ?frases=1, cada frase de js/ui/textos.js i de js/ui/textos-guia.js es pot revisar en un sol lloc."""
     p = nav.new_page()
-    p.goto(URL)
+    p.goto((ARREL / 'guia.html').as_uri())  # aquí hi ha carregats tots dos fitxers de textos
     totes = p.evaluate('''() => {
         const r = {};
         (function volta(x, k) {
@@ -387,6 +415,7 @@ def frases(nav):
     }''')
     on = {}
     adreces = ['index.html?frases=1' + ('#' + q if q else '') for q in PANTALLES] + ['fulls.html?frases=1' + f for f in FULLS]
+    adreces.append('guia.html?frases=1')
     for a in adreces:
         p.goto('about:blank')
         p.goto(ARREL.as_uri() + '/' + a)
@@ -443,6 +472,8 @@ def main():
         print('Les deu activitats amb el teclat')
         fulls(nav)
         print(f'{len(FULLS)} fulls per imprimir')
+        guia(nav)
+        print('La guia per al professorat, a la pantalla i al paper')
         print(f'{frases(nav)} frases, cada una amb un lloc on revisar-la')
         nav.close()
     print(f'\n{len(mals)} errors' if mals else '\nTot correcte.')

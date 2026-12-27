@@ -28,6 +28,8 @@
   const net = (s) => s.replace(/\s+/g, " ").trim();
   /* The same wording once typeset: ’ for ', «» for "", × for x, m² for m^2, 3 cm for 3cm. Commas and full stops still count. */
   const nus = (s) => s.replace(/×/g, "x").replace(/[’‘´`]/g, "'").replace(/[«»“”]/g, '"').normalize("NFKC").replace(/[\s^]/g, "");
+  /* The same words, also once the accents and the punctuation are corrected: only for sentences with a key of their own */
+  const mots = (s) => s.replace(/×/g, "x").normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
   const lletres = (s) => /\p{L}{2}/u.test(s);
   const empremta = (s) => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
   const propi = (n) => [...n.childNodes].some((c) => c.nodeType === 3 && lletres(c.data));
@@ -104,9 +106,9 @@
     if (abans) { if (abans.text === text && abans.hosts.every((h) => h.isConnected)) return; abans.hosts.forEach((h) => h.oblida()); }
     const q = llegeix(); let surt = false;
     for (const f of frases) { // a change that is already on the site, even typeset, leaves the list by itself
-      const fet = (c) => c.nou === f.text || (c.original !== f.text && nus(c.nou) === nus(f.text));
-      if (q[f.id] && fet(q[f.id])) { delete q[f.id]; surt = true; }
-      if (f.auto) for (const k in q) if (k.startsWith("auto:") && fet(q[k])) { delete q[k]; surt = true; }
+      const fet = (c, igual) => c.nou === f.text || (c.original !== f.text && igual(c.nou) === igual(f.text));
+      if (q[f.id] && fet(q[f.id], mots)) { delete q[f.id]; surt = true; }
+      if (f.auto) for (const k in q) if (k.startsWith("auto:") && fet(q[k], nus)) { delete q[k]; surt = true; }
     }
     if (surt) escriu(q);
     const hosts = frases.map(caixa);

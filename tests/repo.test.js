@@ -17,6 +17,7 @@ const fs = require('fs');
 const path = require('path');
 const { suite, ok, eq, finish } = require('./harness');
 const T = require('../js/ui/textos.js');
+const GUIA = require('../js/ui/textos-guia.js');
 const CTX = require('../js/ui/contextos.js');
 
 const ARREL = path.resolve(__dirname, '..');
@@ -80,6 +81,14 @@ suite('1. Fitxers citats i ordre dels scripts');
         enllacos.length && !malament.length,
         malament.map(([a, h]) => `${a} → fulls.html#${h}`).join(', ')
     );
+    const amb = f => htmls.filter(h => new RegExp(`["']${f}`).test(read(h)));
+    ok(
+        'la guia, que té les solucions, no s’enllaça des de cap pàgina de l’alumnat',
+        !jss.some(f => f !== 'js/ui/guia.js' && /\bguia\.html/.test(sense(read(f)))) &&
+            amb('guia\\.html').length === 0 &&
+            amb('js/ui/textos-guia\\.js').join() === 'guia.html' &&
+            /<meta name="robots" content="noindex">/.test(read('guia.html'))
+    );
     const orfes = jss.filter(f => !htmls.some(h => scripts(h).includes(f)));
     ok('no hi ha cap JS que no carregui cap pàgina', !orfes.length, orfes.join(', '));
 }
@@ -141,7 +150,7 @@ suite('5. Textos');
         if (typeof x === 'string') textos.push([clau, [x]]);
         else if (Array.isArray(x) && typeof x[0] === 'string') textos.push([clau, x]);
         else for (const k of Object.keys(x)) volta(x[k], clau ? `${clau}.${k}` : k);
-    })(T, '');
+    })({ ...T, guia: GUIA }, '');
     const frases = textos.reduce((s, [, f]) => s + f.length, 0);
     const mal = (que, prova) => {
         const r = textos.filter(([, f]) => prova(f)).map(([c]) => c);
@@ -167,6 +176,7 @@ suite('5. Textos');
         .filter(
             c =>
                 !c.startsWith('fulls.') &&
+                !c.startsWith('guia.') &&
                 (c.startsWith('web.') ? !['lema', 'intro'].includes(pas(c)) : ['mou', 'isi'].includes(pas(c)))
         );
     const hiSon = Object.keys(CTX).flatMap(a => Object.keys(CTX[a]).map(k => `${a}.${k}`));

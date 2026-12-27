@@ -1,0 +1,207 @@
+/*
+============================================================================
+PROJECTE: plecs (Step Quiz, vanilla JS)
+FITXER: css/guia.css
+ROL: La guia per al professorat (guia.html): a la pantalla, una fitxa sota de
+     l'altra; al paper, un full A4 per activitat, amb espai per a notes al final.
+DEPENDÈNCIES: css/tokens.css, css/plecs.css (es carreguen abans).
+============================================================================
+*/
+#guia {
+    display: grid;
+    gap: 20px;
+    max-width: 940px;
+}
+.fitxa {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--vora-panell);
+    border-radius: var(--radi);
+    background: var(--panell);
+    box-shadow: var(--ombra);
+    scroll-margin-top: 12px;
+}
+.fitxa h2 {
+    margin: 0;
+    font-size: 1.4em;
+    color: var(--primari-fosc);
+}
+.fitxa .curs,
+.fitxa .adreca,
+.fitxa .peu-fitxa {
+    margin: 0;
+    font-size: 0.85em;
+    color: var(--text-suau);
+}
+.fitxa .adreca {
+    overflow-wrap: anywhere;
+}
+.fitxa .mates {
+    margin: 8px 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primari);
+    font-weight: 600;
+}
+.cos-fitxa {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 8px 24px;
+}
+.apartat {
+    margin: 0 0 14px;
+}
+.apartat h3 {
+    margin: 0 0 4px;
+    font-size: 1.05em;
+    color: var(--primari-fosc);
+}
+.apartat p {
+    margin: 0 0 4px;
+}
+.columna .zona-full {
+    margin: 0 0 14px;
+}
+.fitxa .manec {
+    display: none;
+}
+.fitxa dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 6px 14px;
+    margin: 0;
+}
+.fitxa dt {
+    font-weight: 700;
+}
+.fitxa dd {
+    margin: 0;
+}
+.fitxa ul {
+    margin: 0;
+    padding-left: 1.1em;
+}
+.fitxa li {
+    margin: 0 0 7px;
+}
+.fitxa table {
+    width: 100%;
+    margin: 12px 0 18px;
+    border-collapse: collapse;
+}
+.fitxa th,
+.fitxa td {
+    padding: 5px 8px 5px 0;
+    border-bottom: 1px solid var(--vora-panell);
+    text-align: left;
+    vertical-align: top;
+}
+.fitxa .num {
+    white-space: nowrap;
+}
+.notes {
+    display: none;
+}
+.notes h3 {
+    margin: 0;
+    font-size: 1em;
+}
+.full .cercle-pla,
+.full .cercle-no {
+    fill: #d1fae5;
+    stroke: var(--vora-paper);
+    stroke-width: 0.12;
+}
+.full .cercle-no {
+    fill: #ffffff;
+}
+@media (max-width: 720px) {
+    .cos-fitxa {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .fitxa {
+        padding: 14px;
+    }
+    .fitxa table {
+        font-size: 0.9em;
+    }
+    /* L'enllaç al full també surt a la fitxa de l'activitat */
+    .fitxa th:last-child,
+    .fitxa td:last-child {
+        display: none;
+    }
+}
+
+@page {
+    size: A4;
+    margin: 13mm;
+}
+@media print {
+    /* Al paper, sempre els colors del mode clar */
+    :root:root {
+        color-scheme: light;
+        --text: #000000;
+        --text-suau: #334155;
+        --fons: #ffffff;
+        --panell: #ffffff;
+        --vora-panell: #94a3b8;
+        --primari: #0f766e;
+        --primari-fosc: #0f4f4a;
+        --t-fons: #ffffff;
+        --cara: #ffffff;
+        --revers: #5bb5aa;
+        --vora-paper: #1e293b;
+        --t-rastre: #64748b;
+        --t-triat: #c2410c;
+        --be: #047857;
+        --ombra: none;
+    }
+    body {
+        padding: 0;
+        font-size: 11.5pt;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    #guia {
+        display: block;
+        max-width: none;
+    }
+    .accions {
+        display: none;
+    }
+    .fitxa {
+        display: flex;
+        flex-direction: column;
+        height: 270mm;
+        padding: 0;
+        border: 0;
+        break-after: page;
+        break-inside: avoid;
+    }
+    .fitxa:last-of-type {
+        break-after: auto;
+    }
+    .cos-fitxa {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .fitxa a {
+        color: inherit;
+        text-decoration: none;
+    }
+    .notes {
+        display: block;
+        flex: 1 1 auto;
+        margin: 0 0 4mm;
+        padding: 3mm;
+        border: 1px solid #94a3b8;
+        border-radius: 2mm;
+    }
+    .notes h3 {
+        color: #334155;
+    }
+    .portada {
+        justify-content: flex-start;
+    }
+    .portada .peu-fitxa {
+        margin-top: auto;
+    }
+}

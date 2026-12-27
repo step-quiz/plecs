@@ -35,6 +35,7 @@
             .replace(/([\d)²³]) (?=(cm|mm|%)(?![a-zà-ÿ]))/g, '$1\u00a0')
             .replace(/ ([·×−+:]) /g, '\u00a0$1\u00a0')
             .replace(/(recta|punts?|vèrtexs?|altura|angle|centre|funció) ([A-Zrsh])(?![\wà-ÿ])/g, '$1\u00a0$2')
+            .replace(/I si…/g, 'I\u00a0si…')
             .replace(/′\(/g, '′\u2060(');
     }
     /** El text d'una clau, en una sola cadena. */

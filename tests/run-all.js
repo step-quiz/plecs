@@ -17,6 +17,7 @@ const ARREL = path.resolve(__dirname, '..');
 const TESTS = [
     ["El motor d'un sol plec", 'tests/plec.test.js'],
     ['Els altres motors', 'tests/motors.test.js'],
+    ['La guia per al professorat', 'tests/guia.test.js'],
     ['Repositori', 'tests/repo.test.js'],
     ['Versions dels CSS i JS (?v=)', 'tools/versio.py', ['--comprova']],
     ['Documentació ↔ codi', 'tests/docs_vs_codi.py'],

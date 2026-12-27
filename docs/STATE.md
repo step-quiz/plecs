@@ -3,11 +3,21 @@
 Agent memory. English. Update on every change.
 
 ## Now
-- Online at https://plecs.step-quiz.net since 2026-12-27 (first lot). Ten activities once the ZIP `lot-2` is uploaded: the
-  seven of ESO and the three of Batxillerat. Nothing else is approved: a new activity needs a new proposal.
-- **Texts: 508 sentences, all drafts except the four he corrected** (below). He is reviewing them with `?frases=1`, a few
-  at a time. The ones of the second lot are new and nobody has read them yet.
-- Finger gesture confirmed by the user on his Google Pixel (2026-12-27).
+- Online at https://plecs.step-quiz.net: ten activities (seven of ESO, three of Batxillerat) and three sheets to print.
+  Finger gesture confirmed by the user on his Google Pixel (2026-12-27).
+- **Texts: 508 sentences for students and 159 of the teacher's guide, all drafts except the five he corrected** (below).
+  He is reviewing them with `?frases=1`, a few at a time and in the order of the site: on 2026-12-27 he was at
+  `punt-mitja`, «Mou». A published sentence that he passed over without changing it is approved.
+- **Third lot: ten ideas waiting for his decision** in the review artifact «Plecs: idees per al tercer lot» (his claude.ai
+  account; ids E1–E6, B1–B4, D1, D2). Nothing of it is approved yet. He says «Revisa artifact» when he finishes.
+
+## 2026-12-27 — teacher's guide
+- `guia.html`, asked by the user as the next phase («Un full per activitat: material, temps, solucions i què cal observar»).
+  Not linked from any student page, like the `solucions/` of `geom`. The minutes are my estimate: ask him to correct them
+  when he has tried an activity in class.
+- Fifth correction, `punt-mitja.mou.p4.1`, applied word for word; its twin `punt-mitja.mou.p12.1` follows it. It teaches two
+  more things: give the evidence with «perquè» and numbers («perquè 17² = 15² + 8²»), and after «Si fas…» the result is also
+  the student's («obtens», not «surten»).
 
 ## 2026-12-27 — second lot: Batxillerat
 - `parabola`, `triseccio` and `capsa`, with engines `conica.js`, `abe.js` and `capsa.js`, and two more sheets to print
@@ -17,7 +27,7 @@ Agent memory. English. Update on every change.
   now 20 cm × 30 cm: 30 − 20√2 = 1.7 cm) and `vertex-pla.plega.p2` (the same instruction as the sheet of the discs).
 - He types ' on his keyboard and the site has ’: with the old `js/frases-web.js`, an applied correction with an apostrophe
   stayed in his list as pending. Fixed on 2026-12-27 in the skill `artifact-revisio` and in this copy: a correction that the
-  site already has, typeset or not, leaves the list.
+  site already has leaves the list, also when its typography, accents or punctuation were corrected.
 - What the corrections teach: shorter and more direct, «construir» rather than «fer», «endevina» rather than «aposta»,
   «sense X ni Y», and say what the student does («observes què passa»), not what he should look for.
 
@@ -41,6 +51,7 @@ Agent memory. English. Update on every change.
 | Gesture | Drag the vertex; the crease appears by itself |
 | Lengths | Visible in cm while folding, `≈` when not exact; verdict «Fet!» and one sentence, no scores or tolerances |
 | Lots | First lot = every ESO activity he approved; second lot = parabola, trisection and box |
+| Next phase | While he reviews the texts: teacher's guide and proposal of a third lot |
 | Texts | Reviewed on the site itself, `?frases=1` |
 
 ## Known traps
@@ -66,4 +77,5 @@ Agent memory. English. Update on every change.
 
 ## Ideas not done
 - The hand that shows the gesture (`gest.js` of `step-quiz-commons`) the first time.
-- Links from `compas` (E1, E12) and `mosaics` to Plecs, and a stop in `tour.html` of `operacions`.
+- Links from `compas` (E1, E12) to Plecs, and a stop in `tour.html` of `operacions` (it would need `https://step-quiz.net` in
+  the `frame-ancestors` of `_headers`). Offered on 2026-12-27: he chose the guide and the third lot instead. Do not insist.

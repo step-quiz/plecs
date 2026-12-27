@@ -67,11 +67,11 @@
                 ],
                 p4: [
                     'El triangle de l’esquerra fa exactament 7,5 cm, 4 cm i 8,5 cm.',
-                    'Si dobles les tres mides, surten 15, 8 i 17: tres nombres enters que compleixen el teorema de Pitàgores.',
+                    'Si fas el doble d’aquestes mides, obtens 15, 8 i 17: són tres nombres que compleixen el teorema de Pitàgores, perquè 17² = 15² + 8².',
                 ],
                 p12: [
                     'El triangle de l’esquerra fa exactament 3,5 cm, 12 cm i 12,5 cm.',
-                    'Si dobles les tres mides, surten 7, 24 i 25: tres nombres enters que compleixen el teorema de Pitàgores.',
+                    'Si fas el doble d’aquestes mides, obtens 7, 24 i 25: són tres nombres que compleixen el teorema de Pitàgores, perquè 25² = 7² + 24².',
                 ],
                 fet: [
                     'Fet! Has trobat els tres punts on les tres mides són un nombre exacte de mil·límetres.',
