@@ -3,13 +3,21 @@
 Agent memory. English. Update on every change.
 
 ## Now
-- Online at https://plecs.step-quiz.net: ten activities (seven of ESO, three of Batxillerat) and three sheets to print.
-  Finger gesture confirmed by the user on his Google Pixel (2026-12-27).
-- **Texts: 508 sentences for students and 159 of the teacher's guide, all drafts except the five he corrected** (below).
+- https://plecs.step-quiz.net: thirteen activities (ten of ESO, three of Batxillerat), three sheets to print and the
+  teacher's guide. Finger gesture confirmed by the user on his Google Pixel (2026-12-27) with the first lot.
+- **Texts: 685 sentences for students and 209 of the teacher's guide, all drafts except the five he corrected** (below).
   He is reviewing them with `?frases=1`, a few at a time and in the order of the site: on 2026-12-27 he was at
   `punt-mitja`, «Mou». A published sentence that he passed over without changing it is approved.
-- **Third lot: ten ideas waiting for his decision** in the review artifact «Plecs: idees per al tercer lot» (his claude.ai
-  account; ids E1–E6, B1–B4, D1, D2). Nothing of it is approved yet. He says «Revisa artifact» when he finishes.
+- Nothing else is approved or asked for. Not tried yet: the three new activities on a real phone, and any activity in class.
+
+## 2026-12-27 — third lot
+- He answered the review artifact «Plecs: idees per al tercer lot» (his claude.ai account): **E1, E4 and B3 yes, all of them
+  and at once**. **E2, E3, E5, E6, B1, B2 and B4 no: never propose them again** (two-colour maps, folding in half, exact
+  fractions, dragon curve, shortest crease, tangents from a point, Miura fold).
+- `tres-angles` (E1), `tetraedre` (E4) and `dos-plecs` (B3), with engines `triangle.js` and `trossos.js`. The order of the
+  home page changed so that ESO goes before Batxillerat: they are numbers 4, 9 and 10. No published key or sentence changed.
+- The texts of E1 and E4 say more than the proposal where it was not exact: in E1, a right angle at the base (only two
+  vertices move) and why the longest side always works; in E4, the third case of the reasoning needs the three angles acute.
 
 ## 2026-12-27 — teacher's guide
 - `guia.html`, asked by the user as the next phase («Un full per activitat: material, temps, solucions i què cal observar»).
@@ -50,7 +58,7 @@ Agent memory. English. Update on every change.
 | Sheets to print | Only where a drawing is needed before folding: `vertex-pla`, `parabola`, `triseccio` |
 | Gesture | Drag the vertex; the crease appears by itself |
 | Lengths | Visible in cm while folding, `≈` when not exact; verdict «Fet!» and one sentence, no scores or tolerances |
-| Lots | First lot = every ESO activity he approved; second lot = parabola, trisection and box |
+| Lots | First lot = every ESO activity he approved; second lot = parabola, trisection and box; third lot = angles, tetrahedron and random strip |
 | Next phase | While he reviews the texts: teacher's guide and proposal of a third lot |
 | Texts | Reviewed on the site itself, `?frases=1` |
 
@@ -69,6 +77,10 @@ Agent memory. English. Update on every change.
   root, and skips the tests while `tests.yml` does not exist.
 - Lines drawn on the paper use the classes `guia dins` and `marca dins`: the paper is light in both themes, and the plain
   classes follow the theme.
+- `tetraedre.js` has no depth buffer either: the middle triangle first, then the flaps seen from inside, then the ones seen
+  from outside. Checked against real depth for any azimuth (56,000 points); it needs a point of view above the table.
+- An animation can be interrupted by a finger: in `tres-angles.js` the handle hides while the triangle turns (`amaga`), and in
+  `tetraedre.js` a tap leaves it folded (`L.toca`).
 - The box (`capsa.js`) has no depth buffer: `noms(state)` lists the facets from far to near for the fixed point of view
   (azimuth −28°, elevation 42°). Another point of view needs another order.
 - The folded sheet of `un-tall` can go below the drawing: `dibuixa()` raises everything by `dy` to keep it inside.

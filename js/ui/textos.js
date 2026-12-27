@@ -293,6 +293,113 @@
             },
         },
 
+        'tres-angles': {
+            titol: 'Els tres angles, junts',
+            curs: 'Des de 2n d’ESO',
+            crida: [
+                'Portes els tres vèrtexs d’un triangle de paper al mateix punt.',
+                'Quin angle formen els tres angles junts?',
+            ],
+            plega: {
+                p1: [
+                    'Retalla un triangle qualsevol i pinta cada angle d’un color.',
+                    'Després, posa’l amb la cara pintada contra la taula i el costat més llarg a baix.',
+                ],
+                p2: [
+                    'Plega el costat més llarg sobre si mateix, amb un plec que passi pel vèrtex de dalt, i desplega.',
+                    'El plec marca un punt en aquest costat: és el punt H.',
+                ],
+                p3: ['Porta el vèrtex de dalt fins al punt H i repassa bé el plec.'],
+                p4: ['Porta també els altres dos vèrtexs fins al punt H, i fixa’t en els tres colors.'],
+            },
+            mou: {
+                inici: [
+                    'Mou el vèrtex A: els tres angles canvien, però junts sempre formen un angle pla, de 180°.',
+                    'Hi ha algun triangle que no es pugui plegar així?',
+                    'Busca’l.',
+                ],
+                viu: ['Angle A: {a}°.', 'Angle B: {b}°.', 'Angle C: {c}°.', 'Suma: 180°.'],
+                recte: [
+                    'L’angle {v} és recte, i el vèrtex {v} ja és al punt H.',
+                    'Els altres dos angles, junts, cobreixen exactament l’angle recte, perquè també sumen 90°.',
+                ],
+                fet: [
+                    'Fet! L’angle {v} és obtús, i per això el punt H queda fora del paper.',
+                    'Amb aquest costat a baix, els tres angles no queden junts.',
+                ],
+                gira: 'Posa a baix el costat més llarg',
+                girat: [
+                    'Als dos extrems del costat més llarg, els angles sempre són aguts.',
+                    'Per tant, si poses aquest costat a baix, qualsevol triangle es pot plegar així.',
+                ],
+            },
+            rao: {
+                pregunta: ['Per què els tres angles encaixen exactament, sense deixar cap forat?'],
+                figura: ['Mou el vèrtex A: sempre passa el mateix.'],
+                pistes: [
+                    [
+                        'El plec que porta el vèrtex A al punt H és paral·lel al costat BC, a mitja altura.',
+                        'Per tant, passa pels punts mitjans dels costats AB i AC: són els punts E i F.',
+                    ],
+                    [
+                        'Els segments EA i EB fan el mateix, perquè el punt E és el punt mitjà del costat AB.',
+                        'Els segments EA i EH també, perquè el plec porta l’un sobre l’altre.',
+                    ],
+                ],
+                passos: [
+                    [
+                        'Els segments EB i EH fan el mateix.',
+                        'Per tant, el plec que porta el vèrtex B al punt H passa pel punt E, que és a la mateixa distància de tots dos.',
+                    ],
+                    [
+                        'Per això els segments EA i EB cauen tots dos sobre el segment EH, i els angles A i B queden l’un al costat de l’altre.',
+                        'Amb el punt F i els angles A i C passa el mateix.',
+                    ],
+                    [
+                        'L’altre costat de l’angle B i l’altre costat de l’angle C són sobre la recta BC, un a cada banda del punt H.',
+                        'Per tant, els tres angles junts formen un angle pla, que fa 180°.',
+                    ],
+                    [
+                        'El rectangle fa la meitat de la base i la meitat de l’altura del triangle, amb dues capes de paper.',
+                        'Per tant, l’àrea del triangle és el doble que la del rectangle: base per altura, dividit entre 2.',
+                    ],
+                ],
+            },
+            isi: {
+                intro: [
+                    'Ara plega un quadrilàter per les quatre línies que uneixen els punts mitjans de costats consecutius.',
+                    'Mou els vèrtexs fins que tots quatre caiguin al mateix punt.',
+                ],
+                junts: [
+                    'Ara els quatre vèrtexs cauen al mateix punt.',
+                    'Què tenen en comú tots els quadrilàters que ho fan?',
+                ],
+                costats: 'Els quatre costats són iguals',
+                iguals: 'Les dues diagonals són iguals',
+                perpendiculars: 'Les dues diagonals són perpendiculars',
+                no_costats: [
+                    'Encara no.',
+                    'Fixa’t en aquest estel: els quatre costats no són iguals, però els quatre vèrtexs cauen al mateix punt.',
+                ],
+                no_iguals: [
+                    'Encara no.',
+                    'Fixa’t en aquest rectangle: les dues diagonals són iguals, però els quatre vèrtexs no cauen al mateix punt.',
+                ],
+                fet: [
+                    'Fet! Els quatre vèrtexs cauen al mateix punt quan les dues diagonals són perpendiculars.',
+                    'Llavors, els quatre angles junts fan una volta sencera: 360°.',
+                ],
+                regla1: [
+                    'Cada plec és paral·lel a una diagonal, i és a mig camí entre la diagonal i el vèrtex.',
+                    'Per tant, el vèrtex cau sobre la diagonal, en direcció perpendicular.',
+                ],
+                regla2: [
+                    'Els vèrtexs B i D cauen sobre la diagonal AC.',
+                    'Només poden caure al mateix punt si el segment BD és perpendicular a aquesta diagonal.',
+                ],
+            },
+        },
+
         'a4': {
             titol: 'El secret del full A4',
             curs: 'Des de 3r d’ESO',
@@ -594,6 +701,221 @@
                 regla: [
                     'Això no passa només amb el triangle i el quadrat.',
                     'Qualsevol figura de costats rectes es pot retallar amb un sol tall, si abans plegues bé el paper: una estrella, una lletra o la silueta d’un peix.',
+                ],
+            },
+        },
+
+        'tetraedre': {
+            titol: 'Quins triangles fan un tetraedre?',
+            curs: 'Des de 3r d’ESO',
+            crida: ['Plegues un triangle de paper per tres línies i n’aixeques les tres puntes.', 'Es troben sempre?'],
+            plega: {
+                p1: [
+                    'Retalla un triangle amb els tres costats d’entre 15 cm i 20 cm.',
+                    'Serà acutangle, perquè 15² + 15² és més gran que 20².',
+                ],
+                p2: [
+                    'Marca els punts mitjans dels tres costats.',
+                    'Per trobar el punt mitjà d’un costat, ajunta’n els dos extrems i marca el plec només a la vora.',
+                ],
+                p3: [
+                    'Plega per les tres línies que uneixen els punts mitjans, i aixeca les tres puntes fins que es trobin.',
+                    'Obtens un cos de quatre cares: és un tetraedre.',
+                ],
+                p4: [
+                    'Fes el mateix amb un triangle rectangle i amb un triangle obtusangle.',
+                    'Què passa amb les tres puntes?',
+                ],
+            },
+            mou: {
+                inici: [
+                    'Mou el vèrtex A i observa què passa amb el triangle plegat.',
+                    'Busca’n un que es tanqui, un que quedi pla i un que no es tanqui.',
+                ],
+                angles: ['Angle A: {a}°.', 'Angle B: {b}°.', 'Angle C: {c}°.'],
+                tanca: ['Les tres puntes es troben: és un tetraedre.'],
+                pla: ['Les tres puntes es troben, però el paper queda pla.'],
+                obert: ['Les tres puntes no es troben, ni plegant les solapes del tot.'],
+                fet: [
+                    'Fet! Si els tres angles són aguts, el triangle es tanca i forma un tetraedre.',
+                    'Si té un angle recte, queda pla.',
+                    'Si té un angle obtús, no es tanca.',
+                ],
+                plega: 'Torna’l a plegar',
+                gir: 'Gira el cos',
+            },
+            rao: {
+                pregunta: ['Per què un triangle amb un angle obtús no es tanca?'],
+                figura: ['Mou el vèrtex A i compara els tres casos.'],
+                pistes: [
+                    [
+                        'Al punt D, que és el punt mitjà del costat BC, s’hi troben els tres angles del triangle.',
+                        'L’angle A és al triangle del mig, i els altres dos són a les solapes.',
+                    ],
+                    [
+                        'Plega les dues solapes del tot, com al dibuix.',
+                        'Per poder-les ajuntar, els angles B i C, junts, han de cobrir tot l’angle A.',
+                    ],
+                ],
+                passos: [
+                    [
+                        'Els tres angles sumen 180°.',
+                        'Per tant, si l’angle A fa més de 90°, els altres dos junts fan menys de 90° i no el poden cobrir: queda un forat.',
+                    ],
+                    [
+                        'Si l’angle A és recte, els altres dos junts també fan 90°.',
+                        'Per tant, les solapes s’ajunten justament quan queden planes.',
+                    ],
+                    [
+                        'Si els tres angles són aguts, els angles B i C junts sempre fan més que l’angle A.',
+                        'Per tant, les solapes s’ajunten a l’aire, abans de quedar planes.',
+                    ],
+                ],
+            },
+            isi: {
+                pregunta: [
+                    'I si poses el tetraedre dins d’una caixa?',
+                    'Hi cap just: cada aresta és la diagonal d’una cara.',
+                    'Quina part de la caixa ocupa?',
+                ],
+                meitat: 'La meitat',
+                terc: 'Una tercera part',
+                quart: 'Una quarta part',
+                no_meitat: [
+                    'Encara no.',
+                    'Fixa’t en els quatre racons buits de la caixa: tots junts ocupen més que el tetraedre.',
+                ],
+                no_quart: [
+                    'Encara no.',
+                    'Cada racó buit és una piràmide: la base és mitja cara, i l’altura és la de la caixa.',
+                    'Calcula quina part de la caixa ocupen els quatre.',
+                ],
+                fet: [
+                    'Fet! El tetraedre ocupa exactament una tercera part de la caixa.',
+                    'Mou el vèrtex A i comprova que passa sempre.',
+                ],
+                viu: ['La caixa fa, aproximadament, {x} × {y} × {z}.'],
+                volums: ['El seu volum és de {c}, i el del tetraedre, de {t}.'],
+                calcul1: [
+                    'Cada racó buit és una piràmide amb mitja cara per base i la mateixa altura que la caixa.',
+                    'Per tant, ocupa 1/3 · 1/2 = 1/6 de la caixa.',
+                ],
+                calcul2: [
+                    'Els quatre racons ocupen 4/6 de la caixa.',
+                    'Per tant, el tetraedre n’ocupa 2/6, és a dir, 1/3.',
+                ],
+                calcul3: [
+                    'Si les arestes fan a, b i c, i els costats de la caixa fan x, y i z, el teorema de Pitàgores dona a² = y² + z², b² = x² + z² i c² = x² + y².',
+                ],
+                calcul4: [
+                    'Per tant, b² + c² − a² = 2x².',
+                    'Si el triangle és rectangle i a és l’aresta més llarga, b² + c² = a², i llavors x = 0: la caixa no té gruix i el tetraedre queda pla.',
+                ],
+                calcul5: [
+                    'El volum del tetraedre és V = xyz/3.',
+                    'Si hi poses els valors de x, y i z, obtens 72 · V² = (a² + b² − c²) · (b² + c² − a²) · (c² + a² − b²).',
+                ],
+            },
+        },
+
+        'dos-plecs': {
+            titol: 'Un triangle amb dos plecs a l’atzar',
+            curs: 'Des de 4t d’ESO',
+            crida: [
+                'Plegues una tira de paper per dos llocs, a l’atzar.',
+                'Pots tancar un triangle amb els tres trossos?',
+            ],
+            plega: {
+                p1: ['Retalla una tira de paper de 20 cm de llargada i 2 cm d’amplada.'],
+                p2: [
+                    'Tria dos nombres a l’atzar entre 0 i 20 i marca’ls a la tira, en centímetres.',
+                    'Amb la calculadora, la tecla Ran# dona un nombre entre 0 i 1: multiplica’l per 20.',
+                ],
+                p3: ['Plega la tira per les dues marques i prova d’ajuntar els dos extrems per tancar un triangle.'],
+                p4: [
+                    'Repeteix-ho amb altres nombres i apunta a la pissarra cada resultat.',
+                    'En quina part dels casos de la classe es pot tancar el triangle?',
+                ],
+            },
+            mou: {
+                inici: [
+                    'Mou els dos plecs i busca quan es pot tancar el triangle.',
+                    'Cada tira és un punt del quadrat de sota.',
+                    'Després, fes moltes tires a l’atzar.',
+                ],
+                si: ['Es pot tancar: cada tros és més curt que els altres dos junts.'],
+                no: ['No es pot tancar: el tros de {m} és més llarg que els altres dos junts.'],
+                pla: ['Queda pla: el tros de {m} fa el mateix que els altres dos junts.'],
+                tires: 'Fes 200 tires a l’atzar',
+                molts: ['De {n} tires, {t} es poden tancar.', 'Quina creus que és la probabilitat exacta?'],
+                mig: '1/2',
+                terc: '1/3',
+                quart: '1/4',
+                no_altres: [
+                    'Encara no.',
+                    'Si fos {p}, de {n} tires se’n podrien tancar aproximadament {m}, i se n’han pogut tancar {t}.',
+                ],
+                fet: [
+                    'Fet! La probabilitat és 1/4.',
+                    'Al quadrat, les tires que es poden tancar omplen dos triangles, que junts fan exactament una quarta part de l’àrea.',
+                ],
+                primer: 'primer plec',
+                segon: 'segon plec',
+                si_curt: 'es pot tancar',
+                no_curt: 'no es pot tancar',
+            },
+            rao: {
+                pregunta: ['Per què la probabilitat és exactament 1/4?'],
+                figura: ['Mou el punt pel quadrat i observa com canvien els tres trossos de la tira.'],
+                pistes: [
+                    [
+                        'El triangle es pot tancar quan cada tros és més curt que els altres dos junts.',
+                        'Com que tots tres sumen 20 cm, cada tros ha de fer menys de 10 cm.',
+                    ],
+                    [
+                        'Mira en quina meitat de la tira cau cada plec.',
+                        'Si tots dos plecs cauen a la mateixa meitat, hi ha un tros de 10 cm o més.',
+                    ],
+                ],
+                passos: [
+                    [
+                        'Hi ha d’haver un plec a cada meitat de la tira.',
+                        'La probabilitat que passi és 1/2, perquè són dos dels quatre quadrats petits.',
+                    ],
+                    [
+                        'A més, el tros del mig també ha de fer menys de 10 cm.',
+                        'La diagonal divideix cadascun d’aquests dos quadrats en dues parts iguals, i només es compleix en una.',
+                    ],
+                    ['Per tant, la probabilitat és 1/2 · 1/2 = 1/4.'],
+                ],
+            },
+            isi: {
+                pregunta: [
+                    'I si fas tres plecs?',
+                    'Amb quatre trossos, la probabilitat de poder tancar un quadrilàter és més gran o més petita que 1/4?',
+                ],
+                petita: 'Més petita que 1/4',
+                igual: 'Igual: 1/4',
+                gran: 'Més gran que 1/4',
+                no: ['Encara no.', 'Fes 200 tires amb tres plecs i compara la columna amb la de dos plecs.'],
+                fet: ['Fet! La probabilitat és 1/2, el doble que amb dos plecs.'],
+                viu: ['Amb {k} plecs, de {n} tires se’n poden tancar {t}.'],
+                exacta: ['La línia taronja és la probabilitat exacta: {p}.'],
+                plecs: 'Plecs',
+                una: 'Una altra tira',
+                tires: 'Fes 200 tires',
+                eix: 'plecs',
+                calcul1: [
+                    'El quadrilàter no es pot tancar quan un tros fa més de la meitat de la tira.',
+                    'Al primer tros li passa quan els tres plecs cauen a l’altra meitat: la probabilitat és 1/2 · 1/2 · 1/2 = 1/8.',
+                ],
+                calcul2: [
+                    'Als altres tres trossos els passa amb la mateixa probabilitat, i no pot passar a dos trossos a la vegada.',
+                    'Per tant, la probabilitat de poder tancar el quadrilàter és 1 − 4/8 = 1/2.',
+                ],
+                calcul3: [
+                    'Amb n trossos, la probabilitat de poder tancar el polígon és 1 − n/2ⁿ⁻¹.',
+                    'Si augmentes el nombre de plecs, s’acosta a 1 tant com vulguis.',
                 ],
             },
         },

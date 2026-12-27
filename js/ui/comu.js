@@ -34,8 +34,12 @@
             .replace(/≈ /g, '≈\u00a0')
             .replace(/([\d)²³]) (?=(cm|mm|%)(?![a-zà-ÿ]))/g, '$1\u00a0')
             .replace(/ ([·×−+:]) /g, '\u00a0$1\u00a0')
+            .replace(/\)\u00a0·\u00a0\(/g, ')\u00a0· (')
             .replace(/(recta|punts?|vèrtexs?|altura|angle|centre|funció) ([A-Zrsh])(?![\wà-ÿ])/g, '$1\u00a0$2')
             .replace(/I si…/g, 'I\u00a0si…')
+            .replace(/ a l’atzar/g, ' a\u00a0l’atzar')
+            .replace(/(^|[\s(])([A-Za-z][²³]?) = /g, '$1$2\u00a0=\u00a0')
+            .replace(/: (?=\d+°)/g, ':\u00a0')
             .replace(/′\(/g, '′\u2060(');
     }
     /** El text d'una clau, en una sola cadena. */

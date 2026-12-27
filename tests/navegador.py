@@ -22,7 +22,8 @@ from playwright.sync_api import sync_playwright
 
 ARREL = Path(__file__).resolve().parent.parent
 URL = (ARREL / 'index.html').as_uri()
-IDS = ['punt-mitja', 'atzar', 'equilater', 'a4', 'cinc-parts', 'vertex-pla', 'un-tall', 'parabola', 'triseccio', 'capsa']
+IDS = ['punt-mitja', 'atzar', 'equilater', 'tres-angles', 'a4', 'cinc-parts', 'vertex-pla', 'un-tall', 'tetraedre', 'dos-plecs',
+       'parabola', 'triseccio', 'capsa']
 PANTALLES = [''] + [i + p for i in IDS for p in ('', '-mou', '-rao', '-isi')]
 FULLS = {'': 'vertex-pla', '#parabola': 'parabola', '#triseccio': 'triseccio'}  # adreça → activitat on torna
 mals = []
@@ -99,6 +100,17 @@ class Mobil:
         self.p.wait_for_timeout(40)
         ok(self.p.evaluate('scrollY') == abans, f'{self.on}: en arrossegar, la pàgina es desplaça')
 
+    def lloc(self, n=0):
+        """On és l'agafador n, en les unitats del dibuix."""
+        t = self.p.locator('.manec').nth(n).get_attribute('transform')
+        return tuple(float(v) for v in re.findall(r'-?[\d.]+', t))
+
+    def porta(self, x, y, n=0):
+        """Arrossega l'agafador n fins al punt (x, y) i mira que tot continuï bé."""
+        self.p.evaluate("document.querySelector('svg.full').scrollIntoView({block: 'center'})")
+        self.arrossega(self.lloc(n), (x, y))
+        self.mira(f'agafador {n} a ({x}, {y})')
+
     def toca(self, x, y):
         q = self.px(x, y)
         self.toc('touchStart', [q])
@@ -119,8 +131,12 @@ class Mobil:
         self.p.wait_for_timeout(30)
         self.mira(f'control a {v}')
 
+    def text(self, selector, n=0):
+        """El text que es veu, amb espais normals."""
+        return (self.p.locator(selector).nth(n).text_content() or '').replace('\xa0', ' ')
+
     def missatge(self):
-        return self.p.evaluate("(document.querySelector('.missatge') || {}).textContent || ''")
+        return self.text('.missatge') if self.p.locator('.missatge').count() else ''
 
     def fet(self, com):
         m = self.missatge()
@@ -138,7 +154,7 @@ def polar(c, r, g):
 
 
 def amb_el_dit(m):
-    """Les deu activitats, de cap a peus, amb el dit."""
+    """Totes les activitats, de cap a peus, amb el dit."""
     m.ves('punt-mitja-mou')
     m.arrossega((0, 0), (6, 9))
     m.mira('a mig camí')
@@ -176,6 +192,32 @@ def amb_el_dit(m):
     for v in (0, 7.5, 30, 15.5):
         m.control(v)
     m.fet('15°')
+
+    m.ves('tres-angles-mou')
+    suma = lambda: sum(int(v) for v in re.findall(r': (\d+)°', m.text('.viu'))[:3])
+    for x, y in ((8, 17), (13, 12), (5.6, 15)):
+        m.porta(x, y)
+        ok(suma() == 180, f'tres-angles-mou: amb el vèrtex A a ({x}, {y}) els angles sumen {suma()}')
+    ok(m.missatge().startswith('L’angle B és recte'), f'tres-angles-mou: angle recte, i diu «{m.missatge()}»')
+    m.porta(1, 9)
+    m.fet('angle B obtús')
+    m.boto('Posa a baix el costat més llarg')
+    m.p.wait_for_timeout(1300)
+    ok(m.missatge().startswith('Als dos extrems'), f'tres-angles-mou: triangle girat, i diu «{m.missatge()}»')
+    m.porta(20.5, 19)
+    m.fet('angle obtús a la dreta')
+    m.boto('Posa a baix el costat més llarg')
+    m.p.wait_for_timeout(1300)
+    m.mira('girat una altra vegada')
+    m.ves('tres-angles-rao')
+    for x, y in ((1, 1), (20, 11), (10, 20)):
+        m.porta(x, y)
+    m.ves('tres-angles-isi')
+    m.porta(9.6, 15.4, 3)
+    m.boto('Els quatre costats són iguals', 'Les dues diagonals són iguals', 'Les dues diagonals són perpendiculars')
+    m.fet('diagonals perpendiculars')
+    for n, x, y in ((0, 0, 0), (1, 20, 0), (2, 21, 17), (3, 0, 17)):
+        m.porta(x, y, n)
 
     m.ves('a4-mou')
     e = 0.45
@@ -228,6 +270,51 @@ def amb_el_dit(m):
     ok('2 rectes' in m.missatge(), 'un-tall-isi: amb la vertical i l’horitzontal queden 2 rectes')
     m.boto('Desfés el plec', 'Desfés el plec', 'Per la diagonal que puja', 'Per la diagonal que baixa')
     m.fet('dues diagonals')
+
+    m.ves('tetraedre-mou')
+    estat = lambda k=1: m.text('.viu', k)
+    for x, y, que in ((10, 16.7, 'queda pla'), (12, 18, 'és un tetraedre'), (10, 14, 'no es troben')):
+        m.porta(x, y)
+        ok(que in estat(), f'tetraedre-mou: amb el vèrtex A a ({x}, {y}) ha de dir «{que}», i diu «{estat()}»')
+    m.fet('els tres casos')
+    m.boto('Torna’l a plegar')
+    m.toca(3, 3)  # un toc a mig plegar
+    m.boto('Torna’l a plegar')
+    m.p.wait_for_timeout(2200)
+    for x, y in ((0, 11), (21, 21), (21, 11), (0, 21)):
+        m.porta(x, y)
+        for v in (-180, -70, 45, 130):
+            m.control(v)
+    m.ves('tetraedre-rao')
+    for x, y in ((2, 1), (18, 12), (10, 14)):
+        m.porta(x, y)
+    m.ves('tetraedre-isi')
+    m.boto('La meitat', 'Una quarta part', 'Una tercera part')
+    m.fet('una tercera part')
+    for x, y in ((9, 18), (10.5, 12), (1, 20), (20, 20)):
+        m.porta(x, y)
+        caixa, dins = (float(v.replace('.', '').replace(',', '.')) for v in re.findall(r'([\d.,]+) cm³', estat()))
+        ok(abs(caixa - 3 * dins) <= 0.2, f'tetraedre-isi: amb el vèrtex A a ({x}, {y}) la caixa fa {caixa} i el tetraedre, {dins}')
+        for v in (-150, 20, 90):
+            m.control(v)
+
+    m.ves('dos-plecs-mou')
+    for n, cm, que in ((0, 10, 'Queda pla: el tros de 10 cm'), (0, 9, 'Es pot tancar'), (1, 11, 'Es pot tancar'),
+                       (0, 0.5, 'No es pot tancar: el tros de 10,5 cm'), (1, 22, 'el tros de 19 cm'), (0, 22, 'el tros de 19 cm')):
+        m.porta(1.5 + 0.9 * cm, 13.1, n)
+        ok(que in estat(0), f'dos-plecs-mou: plec {n} a {cm} cm: ha de dir «{que}», i diu «{estat(0)}»')
+    m.boto('Fes 200 tires a l’atzar', '1/2', 'Fes 200 tires a l’atzar', '1/3', '1/4')
+    m.fet('1/4')
+    m.ves('dos-plecs-rao')
+    for x, y in ((4, 2), (18, 16), (18, 2), (4, 16)):
+        m.porta(x, y)
+    m.ves('dos-plecs-isi')
+    m.boto('Més petita que 1/4', 'Igual: 1/4', 'Fes 200 tires', 'Més gran que 1/4')
+    m.fet('1/2')
+    m.boto('Una altra tira', 'Plecs − 1', 'Fes 200 tires')
+    ok(m.p.get_by_role('button', name='Plecs − 1', exact=True).is_disabled(), 'dos-plecs-isi: amb dos plecs no se’n pot treure cap més')
+    for _ in range(5):
+        m.boto('Plecs + 1', 'Fes 200 tires', 'Una altra tira')
 
     m.ves('parabola-mou')
     m.arrossega((0, 0), (9, 0))
@@ -309,6 +396,18 @@ def amb_el_teclat(m):
     agafa()
     m.tecles(('ArrowUp', 30))
     m.fet('amb el teclat')
+    m.ves('tres-angles-mou')
+    agafa()
+    m.tecles(('ArrowLeft', 16))
+    m.fet('amb el teclat')
+    m.ves('tres-angles-isi')
+    agafa(3)
+    for _ in range(12):  # fins que les diagonals són perpendiculars
+        if m.missatge().startswith('Ara els quatre'):
+            break
+        m.tecles(('ArrowLeft', 1))
+    m.boto('Les dues diagonals són perpendiculars')
+    m.fet('amb el teclat')
     m.ves('a4-mou')
     agafa()
     m.tecles(('ArrowRight', 11))
@@ -327,6 +426,14 @@ def amb_el_teclat(m):
     agafa(1)
     m.tecles(('ArrowRight', 6))
     m.mira('vèrtex B amb el teclat')
+    m.ves('tetraedre-mou')
+    agafa()
+    m.tecles(('ArrowLeft', 16))
+    m.fet('amb el teclat')
+    m.ves('dos-plecs-mou')
+    agafa()
+    m.tecles(('ArrowRight', 9))
+    ok('Queda pla' in m.text('.viu'), 'dos-plecs-mou: el primer plec s’ha de poder portar a 10 cm amb el teclat')
     m.ves('parabola-mou')
     agafa()
     m.tecles(('ArrowRight', 32))
@@ -466,10 +573,10 @@ def main():
             m = Mobil(nav, ample)
             amb_el_dit(m)
             m.c.close()
-            print(f'Les deu activitats amb el dit, a {ample} px')
+            print(f'Les {len(IDS)} activitats amb el dit, a {ample} px')
         m = Mobil(nav)
         amb_el_teclat(m)
-        print('Les deu activitats amb el teclat')
+        print(f'Les {len(IDS)} activitats amb el teclat')
         fulls(nav)
         print(f'{len(FULLS)} fulls per imprimir')
         guia(nav)

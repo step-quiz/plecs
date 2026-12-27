@@ -61,7 +61,11 @@ DEPENDÈNCIES: css/tokens.css, css/plecs.css (es carreguen abans).
 .columna .zona-full {
     margin: 0 0 14px;
 }
+/* Del punt que es pot moure, a la guia només queda la lletra */
 .fitxa .manec {
+    cursor: default;
+}
+.fitxa .manec circle {
     display: none;
 }
 .fitxa dl {

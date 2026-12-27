@@ -20,10 +20,13 @@ other three.
 | `punt-mitja` | El vèrtex al punt mitjà | 2n ESO | Haga's first theorem: the 6-8-10 triangle, similarity | The fraction p/q gives every Pythagorean triple |
 | `atzar` | Triangle o quadrilàter? | 3r ESO | Haga's random folds: the border is two arcs | Probability π/2 − 1; class table that estimates π |
 | `equilater` | El triangle equilàter | 2n ESO | Two folds give an equilateral triangle | The largest one in the square is turned 15° |
+| `tres-angles` | Els tres angles, junts | 2n ESO | The three angles of a triangle folded onto the foot of the altitude: 180°, and the area formula | A quadrilateral does it only if its diagonals are perpendicular |
 | `a4` | El secret del full A4 | 3r ESO | The crease equals the long side: ratio √2 | Why the A series needs exactly √2 |
 | `cinc-parts` | Cinc parts iguals, gairebé a ull | 4t ESO | Fujimoto's approximation: each fold halves the error | n odd: order of 2 mod n, period of 1/n in binary |
 | `vertex-pla` | Es pot plegar pla? | 3r ESO | Kawasaki: alternate angles add up to 180° | Maekawa: mountains and valleys differ by 2 |
 | `un-tall` | Un sol tall | 2n ESO | A triangle folded along its bisectors is cut with one cut | A square, with two folds |
+| `tetraedre` | Quins triangles fan un tetraedre? | 3r ESO | A triangle folded along its midlines closes if it is acute, lies flat if it is right, never closes if it is obtuse | The tetrahedron in a box: one third of it, and Pythagoras |
+| `dos-plecs` | Un triangle amb dos plecs a l’atzar | 4t ESO | A strip folded at two random places makes a triangle with probability 1/4 | n pieces: 1 − n/2ⁿ⁻¹ |
 | `parabola` | La paràbola dels plecs | 1r Batxillerat | Folds that take a point of the edge to F are the tangents of a parabola | A circle instead of the edge: ellipse or hyperbola |
 | `triseccio` | Trisecar un angle | 1r Batxillerat | Abe's fold: two points onto two lines trisect an angle | The same fold finds cube roots |
 | `capsa` | La capsa de més volum | 2n Batxillerat | Masu box of any height: V(h) = h(12 − 2h)², maximum at h = 2 | The best box always has h = s/6, also without calculus |
@@ -56,12 +59,14 @@ The minutes are estimates that nobody has tried in class.
 | `js/motor/conica.js` | Folds that take a point of a line or of a circle to F: point of contact and envelope (the three conics) |
 | `js/motor/abe.js` | One fold that takes two points onto two lines: trisection and cube roots |
 | `js/motor/capsa.js` | Masu box of any height: volume, 29 facets and their rigid 3D motion |
+| `js/motor/triangle.js` | A triangle folded at its midpoints: angles in whole degrees, folded quadrilateral, tetrahedron and its box |
+| `js/motor/trossos.js` | Strip folded at several places: pieces, whether they close, the polygon, the probability |
 | `js/ui/textos.js` | **Every text the student reads**, one sentence per array item |
 | `js/ui/contextos.js` | When each text appears; shown only with `?frases=1` |
 | `js/ui/textos-guia.js`, `js/ui/guia.js` | Texts of the teacher's guide (with the solutions) and its renderer |
 | `js/ui/comu.js` | Helpers: write a text sentence by sentence, buttons, bets, sliders, counters, saved progress |
 | `js/ui/llenc.js` | The SVG board: drawing primitives and handles for finger, mouse and keyboard |
-| `js/activitats/punt-mitja.js` and the other nine | One file per activity |
+| `js/activitats/punt-mitja.js` and the other twelve | One file per activity |
 | `js/ui/app.js` | Router, home page, the four steps, hints, review mode |
 | `js/ui/fulls.js` | Draws the three sheets of `fulls.html` |
 | `js/frases-web.js` | Sentence review (`?frases=1`): exact copy of the asset of the user's skill `artifact-revisio`. Do not edit |
@@ -88,7 +93,7 @@ node tests/run-all.js
 ```
 
 Before delivering any change to `js/` or `css/`, also the browser test, which GitHub cannot run (needs Playwright and
-Chrome). It opens every screen at 320, 412 and 1280 px, completes the ten activities with real touch events and with the
+Chrome). It opens every screen at 320, 412 and 1280 px, completes the thirteen activities with real touch events and with the
 keyboard, prints the three sheets and the teacher's guide, and checks that every sentence can be reviewed in exactly one
 place:
 

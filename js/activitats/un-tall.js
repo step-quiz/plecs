@@ -104,7 +104,7 @@
     }
 
     arrel.Activitats[ID] = {
-        ordre: 7,
+        ordre: 8,
         caixa: function (pas) {
             return pas === 'isi'
                 ? [-1.2, -1.2, 17.2, 17.2]

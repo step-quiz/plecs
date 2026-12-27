@@ -16,6 +16,8 @@ const Tall = require('../js/motor/tall.js');
 const Conica = require('../js/motor/conica.js');
 const Abe = require('../js/motor/abe.js');
 const Capsa = require('../js/motor/capsa.js');
+const Triangle = require('../js/motor/triangle.js');
+const Trossos = require('../js/motor/trossos.js');
 const rnd = Plec.atzar(11);
 const prop = (a, b, t = 1e-9) => Math.abs(a - b) <= t;
 
@@ -381,6 +383,220 @@ suite('7. La capsa');
     );
     const vora = Capsa.lloc([6, 1], 12, 2.5, Capsa.FETA);
     ok('i la vora de dalt és a l’altura h', prop(vora[2], 2.5) && prop(vora[0], 3.5));
+}
+
+suite('8. Un triangle plegat pels punts mitjans');
+{
+    const rnd = Plec.atzar(88),
+        B = [2, 0],
+        C = [11, 0],
+        entre = (a, b) => a + (b - a) * rnd();
+    let enters = 0,
+        limits = 0,
+        lluny = 0;
+    for (let i = 0; i < 4000; i++) {
+        const q = Triangle.limita([entre(-4, 17), entre(-3, 12)], B, C, [-2, 2.6, 15, 8.4], 20),
+            g = Triangle.graus(B, C, q, 20),
+            A = Triangle.vertex(B, C, g.b, g.c);
+        if (g.a + g.b + g.c === 180 && [g.a, g.b, g.c].every(Number.isInteger)) enters++;
+        if (Math.min(g.a, g.b, g.c) >= 20) limits++;
+        lluny = Math.max(lluny, Math.hypot(A[0] - q[0], A[1] - q[1]));
+    }
+    ok('4.000 posicions: tres angles enters que sumen 180', enters === 4000, String(enters));
+    ok('i cap angle de menys de 20 graus', limits === 4000, String(limits));
+    ok('i el vèrtex A no s’allunya del dit', lluny < 1.1, lluny.toFixed(2));
+
+    let peu = 0,
+        junts = 0,
+        separats = 0;
+    for (let i = 0; i < 500; i++) {
+        // Els tres vèrtexs d'un triangle cauen al peu de l'altura amb els plecs pels punts mitjans
+        const b = entre(25, 85),
+            c = entre(25, 85),
+            A = Triangle.vertex(B, C, b, c),
+            H = [A[0], 0],
+            E = Triangle.mig(A, B),
+            F = Triangle.mig(A, C);
+        if (
+            [Triangle.llarg(E, B), Triangle.llarg(E, H)].every(v => Math.abs(v - Triangle.llarg(E, A)) < 1e-9) &&
+            Math.abs(Triangle.llarg(F, C) - Triangle.llarg(F, H)) < 1e-9
+        )
+            peu++;
+        // Quadrilàters: els quatre vèrtexs coincideixen si i només si les diagonals són perpendiculars
+        const d = [1, 2, 3, 4].map(() => entre(1, 6)),
+            g = entre(0.4, 1.4),
+            quad = (x, y) => [
+                [-d[0], 0],
+                [-d[1] * x, -d[1] * y],
+                [d[2], 0],
+                [d[3] * x, d[3] * y],
+            ],
+            obre = P => {
+                const k = Triangle.quadrilater(P).cau;
+                return Math.max(...k.map(v => Triangle.llarg(v, k[0])));
+            };
+        if (obre(quad(0, 1)) < 1e-9) junts++;
+        if (obre(quad(Math.cos(g), Math.sin(g))) > 1e-3) separats++;
+    }
+    ok(
+        '500 triangles: el punt mitjà d’un costat és a la mateixa distància dels vèrtexs i del peu de l’altura',
+        peu === 500,
+        String(peu)
+    );
+    ok(
+        '500 quadrilàters de diagonals perpendiculars: els quatre vèrtexs cauen al mateix punt',
+        junts === 500,
+        String(junts)
+    );
+    ok('i si no ho són, no', separats === 500, String(separats));
+}
+
+suite('9. El tetraedre');
+{
+    const rnd = Plec.atzar(99),
+        B = [0, 0],
+        C = [10, 0];
+    let casos = { tanca: 0, pla: 0, obert: 0 },
+        be = 0,
+        n = 0,
+        volums = 0,
+        acutangles = 0;
+    for (let b = 20; b <= 140; b += 2)
+        for (let c = 20; c <= 160 - b; c += 2) {
+            const A = Triangle.vertex(B, C, b, c),
+                t = Triangle.tanca(A, B, C),
+                V = [A, B, C],
+                max = Math.max(b, c, 180 - b - c),
+                punta = i => k => Triangle.solapa(V[i], t.mig[(i + 1) % 3], t.mig[(i + 2) % 3], k * t.gir[i]);
+            casos[t.cas]++;
+            n++;
+            if (t.cas !== (max < 90 ? 'tanca' : max === 90 ? 'pla' : 'obert')) continue;
+            const p = [0, 1, 2].map(i => punta(i)(1)),
+                d = (x, y) => Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]);
+            if (t.cas === 'obert') {
+                // Les dues puntes dels costats de l'angle obtús no es troben amb cap parell de girs
+                const o = [180 - b - c, b, c].indexOf(max),
+                    i = (o + 1) % 3,
+                    j = (o + 2) % 3;
+                let min = Infinity;
+                for (let u = 0; u <= 40; u++)
+                    for (let v = 0; v <= 40; v++)
+                        min = Math.min(
+                            min,
+                            d(
+                                Triangle.solapa(V[i], t.mig[(i + 1) % 3], t.mig[(i + 2) % 3], (u * Math.PI) / 40),
+                                Triangle.solapa(V[j], t.mig[(j + 1) % 3], t.mig[(j + 2) % 3], (v * Math.PI) / 40)
+                            )
+                        );
+                if (min > 0.05) be++;
+            } else if (
+                d(p[0], p[1]) < 1e-6 &&
+                d(p[1], p[2]) < 1e-6 &&
+                (t.cas === 'pla' ? p[0][2] < 1e-6 : p[0][2] > 1e-3)
+            )
+                be++;
+            if (t.cas !== 'tanca') continue;
+            acutangles++;
+            // La caixa: les seves diagonals són les arestes, i el volum és una tercera part
+            const [ea, eb, ec] = [Triangle.llarg(B, C) / 2, Triangle.llarg(C, A) / 2, Triangle.llarg(A, B) / 2],
+                [x, y, z] = Triangle.caixa(ea, eb, ec),
+                base = Plec.area(t.mig),
+                vol = (base * t.punta[2]) / 3,
+                producte =
+                    (ea * ea + eb * eb - ec * ec) * (eb * eb + ec * ec - ea * ea) * (ec * ec + ea * ea - eb * eb);
+            if (
+                Math.abs(Math.hypot(y, z) - ea) < 1e-9 &&
+                Math.abs(Math.hypot(x, z) - eb) < 1e-9 &&
+                Math.abs(Math.hypot(x, y) - ec) < 1e-9 &&
+                Math.abs((x * y * z) / 3 - vol) < 1e-7 &&
+                Math.abs(72 * vol * vol - producte) < 1e-6 * (1 + producte)
+            )
+                volums++;
+        }
+    ok(
+        `${n} triangles: es tanquen els acutangles, queden plans els rectangles i no es tanquen els obtusangles`,
+        be === n,
+        `${be} de ${n}`
+    );
+    ok('i n’hi ha de tots tres casos', casos.tanca > 50 && casos.pla > 10 && casos.obert > 50, JSON.stringify(casos));
+    ok(
+        'la caixa: arestes a les diagonals de les cares, volum xyz/3 i 72V² = (a² + b² − c²)(b² + c² − a²)(c² + a² − b²)',
+        volums === acutangles,
+        `${volums} de ${acutangles}`
+    );
+    const cub = Triangle.caixa(3, 3, 3);
+    ok('un triangle equilàter fa un cub', Math.abs(cub[0] - cub[1]) < 1e-12 && Math.abs(cub[1] - cub[2]) < 1e-12);
+    ok(
+        'un de rectangle, una caixa sense gruix; un d’obtusangle, cap caixa',
+        Triangle.caixa(3, 4, 5)[2] === 0 && Triangle.caixa(3, 4, 6) === null
+    );
+}
+
+suite('10. La tira plegada a l’atzar');
+{
+    const rnd = Plec.atzar(77);
+    eq('trossos, amb els plecs en qualsevol ordre', Trossos.talla([12, 5], 20).join(), '5,7,8');
+    ok(
+        '5, 7 i 8 fan un triangle; 4, 12 i 4, no; 6, 10 i 4, queda pla',
+        Trossos.tanca([5, 7, 8]) && !Trossos.tanca([4, 12, 4]) && Math.abs(Trossos.marge([6, 10, 4])) < 1e-12
+    );
+    let tancats = 0,
+        dolents = 0;
+    for (let i = 0; i < 3000; i++) {
+        const n = 3 + Math.floor(6 * rnd()),
+            t = Trossos.talla(
+                Array.from({ length: n - 1 }, () => 20 * rnd()),
+                20
+            ),
+            p = Trossos.poligon(t);
+        if (!p) {
+            // Els trossos són units, fan el que toca i entre els dos caps queda un forat
+            const s = Trossos.oberta(t),
+                caps = [s[0][0], s[n - 1][1]],
+                d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+            if (
+                Trossos.tanca(t) ||
+                !s.every((x, k) => Math.abs(d(...x) - t[k]) < 1e-9 && (!k || d(s[k - 1][1], x[0]) < 1e-9)) ||
+                caps[1][0] - caps[0][0] < -2 * Trossos.marge(t) - 1e-9
+            )
+                dolents++;
+            continue;
+        }
+        tancats++;
+        const m = t.indexOf(Math.max(...t));
+        const costats = t.every(
+            (v, k) => Math.abs(Math.hypot(p[k][0] - p[(k + 1) % n][0], p[k][1] - p[(k + 1) % n][1]) - v) < 1e-5
+        );
+        if (!costats || Math.abs(p[m][1]) > 1e-9 || Math.abs(p[(m + 1) % n][1]) > 1e-5 || p.some(q => q[1] < -1e-5))
+            dolents++;
+    }
+    ok(
+        `3.000 tires: els ${tancats} polígons tenen els costats que toca, amb el més llarg a baix, i les altres queden obertes`,
+        dolents === 0,
+        String(dolents)
+    );
+    const tri = Trossos.poligon([7, 8, 5], 1);
+    ok(
+        'un triangle amb el tros del mig a baix',
+        Math.hypot(tri[1][0], tri[1][1]) < 1e-9 &&
+            Math.abs(tri[2][0] - 8) < 1e-6 &&
+            tri[0][1] > 4 &&
+            Math.abs(Math.hypot(tri[0][0], tri[0][1]) - 7) < 1e-6
+    );
+    eq(
+        'probabilitats de 3 a 8 trossos',
+        [3, 4, 5, 6, 7, 8].map(n => Trossos.probabilitat(n).join('/')).join(' '),
+        '1/4 1/2 11/16 13/16 57/64 15/16'
+    );
+    const prova = n => {
+        let k = 0;
+        for (let i = 0; i < 40000; i++) if (Trossos.tanca(Trossos.talla(Array.from({ length: n - 1 }, rnd), 1))) k++;
+        return k / 40000;
+    };
+    ok(
+        'i 40.000 tires a l’atzar ho confirmen',
+        [3, 4, 5, 6].every(n => Math.abs(prova(n) - Trossos.probabilitat(n)[0] / Trossos.probabilitat(n)[1]) < 0.01)
+    );
 }
 
 finish('MOTORS');

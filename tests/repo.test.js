@@ -50,7 +50,9 @@ suite('1. Fitxers citats i ordre dels scripts');
     ok(
         'index.html: motors → textos → contextos → comu → llenc → activitats → app → frases-web',
         [
-            ...['plec', 'vertex', 'tira', 'tall', 'conica', 'abe', 'capsa'].map(f => `js/motor/${f}.js`),
+            ...['plec', 'vertex', 'tira', 'tall', 'conica', 'abe', 'capsa', 'triangle', 'trossos'].map(
+                f => `js/motor/${f}.js`
+            ),
             'js/ui/textos.js',
             'js/ui/contextos.js',
             'js/ui/comu.js',

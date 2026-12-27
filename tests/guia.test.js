@@ -16,6 +16,8 @@ const Vertex = require('../js/motor/vertex.js');
 const Tira = require('../js/motor/tira.js');
 const Conica = require('../js/motor/conica.js');
 const Capsa = require('../js/motor/capsa.js');
+const Triangle = require('../js/motor/triangle.js');
+const Trossos = require('../js/motor/trossos.js');
 const T = require('../js/ui/textos.js');
 const G = require('../js/ui/textos-guia.js');
 
@@ -113,6 +115,54 @@ suite('2. Els nombres de les solucions');
     diu('capsa', 'plega', [1, 1.5, 2, 2.5, 3, 4].map(h => `${n(h)} cm, ${n(Capsa.volum(12, h))} cm³`).join('; '));
     diu('capsa', 'mou', `${n(Capsa.millor(12))} cm`);
     diu('capsa', 'isi', `${n(Capsa.millor(18))} cm`);
+    // El tetraedre: el volum i el costat de la caixa, amb un triangle qualsevol
+    const [a, b, c] = [7, 6, 5],
+        [x, y, z] = Triangle.caixa(a, b, c),
+        A = Triangle.vertex(
+            [0, 0],
+            [2 * a, 0],
+            (Math.acos((a * a + c * c - b * b) / (2 * a * c)) * 180) / Math.PI,
+            (Math.acos((a * a + b * b - c * c) / (2 * a * b)) * 180) / Math.PI
+        ),
+        cos = Triangle.tanca(A, [0, 0], [2 * a, 0]);
+    ok(
+        'tetraedre: xyz/3 és el volum, i x² = (b² + c² − a²)/2',
+        Math.abs((Plec.area(cos.mig) * cos.punta[2]) / 3 - (x * y * z) / 3) < 1e-9 &&
+            Math.abs(x * x - (b * b + c * c - a * a) / 2) < 1e-9
+    );
+    diu('tetraedre', 'isi', 'el volum del tetraedre és xyz/3, i x² = (b² + c² − a²)/2');
+
+    const [p3, q3] = Trossos.probabilitat(3),
+        entre = k => {
+            const m = (k * p3) / q3,
+                e = 1.96 * Math.sqrt(m * (1 - p3 / q3));
+            return `De ${k} tires, és normal que se’n puguin tancar entre ${Math.round(m - e)} i ${Math.round(m + e)}.`;
+        };
+    diu('dos-plecs', 'plega', entre(30));
+    diu('dos-plecs', 'mou', `${p3}/${q3}`);
+    diu('dos-plecs', 'mou', entre(200));
+    diu(
+        'dos-plecs',
+        'isi',
+        `Amb tres plecs la probabilitat és ${Trossos.probabilitat(4).join('/')}, i amb quatre, ${Trossos.probabilitat(5).join('/')}`
+    );
+    const rnd = Plec.atzar(39);
+    let k = 0;
+    for (let i = 0; i < 200000; i++) {
+        const u = rnd(),
+            l = Math.max(u, 1 - u),
+            v = l * rnd();
+        if (Trossos.tanca([1 - l, v, l - v])) k++;
+    }
+    ok(
+        'dos-plecs: plegar el tros més llarg dona 2 · ln 2 − 1',
+        Math.abs(k / 200000 - (2 * Math.log(2) - 1)) < 0.005 &&
+            G['dos-plecs'].observa
+                .flat()
+                .join(' ')
+                .includes(`2 · ln 2 − 1, aproximadament ${n(2 * Math.log(2) - 1, 2)}`),
+        String(k / 200000)
+    );
     ok('la capsa més gran té 128 cm³', G.capsa.material.join(' ').includes(`${Capsa.volum(12, 2)} cm³`));
 }
 

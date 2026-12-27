@@ -12,7 +12,8 @@ Static web (`plecs.step-quiz.net`). Catalan UI, students aged 13–18. English d
 ## Units and conventions
 - Model coordinates: y up, 1 unit = 1 cm on a 16 × 16 sheet (a square of 16 cm can be cut out of an A4). In `a4.js` one cm
   is `E = 0.45` units; `parabola.js` uses a 16 × 12.5 sheet; `capsa.js` places several drawings in one box, each with its own
-  scale. Angles in degrees in the UI, radians inside `Plec.gira`.
+  scale; in `tetraedre.js` one unit is 1.6 cm and in `dos-plecs.js` one cm is `K = 0.9` units. Angles in degrees in the UI,
+  radians inside `Plec.gira`.
 - An exact length has at most one decimal in cm; anything else carries `≈` (`Comu.coma`). Decimal comma, dot for thousands.
 
 ## Activity contract
@@ -44,6 +45,8 @@ Static web (`plecs.step-quiz.net`). Catalan UI, students aged 13–18. English d
 | `js/motor/tall.js` | Four rigid sectors around the incentre; sector CA is fixed, sector AT turns π·t around IA, IB is solved from the spherical linkage. At t = 1 the three sides lie on line AC |
 | `js/motor/conica.js` | `contacte(F, q)` = point where the fold of Q = (q, 0) touches the parabola; `contacteCercle(O, R, F, g)` the same for Q on a circle (`null` on an asymptote); `lloc` → `centre / dins / sobre / fora`; `corba` → list of branches (a hyperbola starts at an asymptote so that no branch is split) |
 | `js/motor/abe.js` | `triseca(h, x)`: fold that takes O to P = (x, h) → `{recta, P, M, N, angle}`, where `angle` is the one it trisects; `lloc(h, degrees)` = the x that solves a given angle; `arrel(k, t)`: fold that takes A = (0, 1) to (−2t, −1) → images of A and B = (k, 0), X, Y; it solves t³ = k when B falls on x = −k |
+| `js/motor/triangle.js` | Triangle with BC horizontal. `vertex(B, C, b, c)`; `limita(q, B, C, zone, min)` and `graus(B, C, q, min)` → `{a, b, c}` in whole degrees that add up to 180, snapped to 90 within 2°; `quadrilater(P)` → midpoints and where each vertex lands; `solapa(V, M, N, t)` = vertex of a flap turned t radians; `tanca(A, B, C)` → `{cas: tanca / pla / obert, mig, gir, punta}`; `caixa(a, b, c)` → box of the tetrahedron or `null` |
+| `js/motor/trossos.js` | `talla(folds, total)` → pieces; `marge`, `tanca`; `poligon(t, base)` = cyclic polygon with that side horizontal; `oberta(t)` = the pieces of a strip that cannot close, laid over the longest one; `probabilitat(n)` → `[p, q]` |
 | `js/motor/capsa.js` | `volum, millor (s/6), tradicional (s/4)`; `trossos(s, h)` → the 29 facets of the open sheet abs(x) + abs(y) ≤ s; `lloc(q, s, h, state)` → 3D position of a point for the state `{vx, vy, w, e, f}` (corners to the centre, walls, ends up, ends over); `FETA` = finished |
 
 ## Mathematics, by activity
@@ -58,6 +61,18 @@ Static web (`plecs.step-quiz.net`). Catalan UI, students aged 13–18. English d
   period of 1/n.
 - `vertex-pla`: Kawasaki (both directions) and Maekawa, proved with the flattened polygon (interior angles 0° and 360°).
 - `un-tall`: triangle molecule (three bisectors and the perpendicular from the incentre to AB). Square: two diagonals.
+- `tres-angles`: H = foot of the altitude on BC. The crease A → H joins the midpoints E and F; EA = EB = EH, so the crease
+  B → H goes through E. It fails when B or C is obtuse (H outside the paper); with the longest side as base it always works.
+  With a right angle at B, H = B and only two vertices move. The folded sheet is a rectangle, double everywhere: area = base ·
+  height/2. Quadrilateral: each crease is parallel to a diagonal, so each vertex lands on the foot of the perpendicular to it;
+  the four coincide iff the diagonals are perpendicular (convex quadrilaterals only: the handles do not leave them).
+- `tetraedre`: at the midpoint D of BC meet the angles C, A and B: the flaps B and C can join iff A < B + C. Edges a, b, c =
+  half the sides; box x² = (b² + c² − a²)/2 and so on, volume xyz/3 (four corners of xyz/6 are empty). Right triangle: x = 0.
+  72V² = (a² + b² − c²)(b² + c² − a²)(c² + a² − b²).
+- `dos-plecs`: strip of 20 cm, two independent uniform folds. Triangle iff every piece < 10 cm: one fold in each half (1/2) and
+  middle piece < 10 (1/2 of that). n pieces: each one is longer than half with probability 1/2ⁿ⁻¹, never two at once. The seed
+  60 gives an ordinary series (48 triangles in the first 200 strips). A different experiment, only in the guide: fold once and
+  then fold the longer piece, 2 ln 2 − 1 ≈ 0.39.
 - `parabola`: the crease is the perpendicular bisector of FQ; its only point just above Q is at the same distance from F and
   from the edge. Focus F = (8, 4), directrix y = 0. With Q on a circle of centre O and radius R: F inside, TO + TF = R
   (ellipse, foci O and F); F outside, the difference is R (hyperbola); F = O, circle of radius R/2; F on the circle, every
@@ -84,11 +99,12 @@ Static web (`plecs.step-quiz.net`). Catalan UI, students aged 13–18. English d
 - `tests/plec.test.js`: 20,000 random folds (area, congruent flap, triangle/quadrilateral against the two arcs), Haga lengths.
 - `tests/motors.test.js`: layers, Kawasaki/Maekawa on 3,000 random vertices, n ≤ 199 for the strip, 500 random triangles
   (rigid, joined, collinear sides), the four discs, 2,000 folds tangent to the parabola, constant sum or difference for the
-  other conics, trisection from 0.1° to 90°, cube roots, and the box (volumes, maximum, rigid and joined facets).
+  other conics, trisection from 0.1° to 90°, cube roots, the box (volumes, maximum, rigid and joined facets), 1,891 triangles
+  folded into a tetrahedron (closed, flat, open; box and volume), 1,000 quadrilaterals and 3,000 folded strips.
 - `tests/guia.test.js`: every number of the teacher's solutions, recomputed with the engines.
 - `tests/repo.test.js`: cited files, script order, forbidden APIs, banners, texts (≤ 40 words, quotes, one sentence per item,
   contexts, missing keys), licence, CSP, workflows.
 - `tests/docs_vs_codi.py`: README table, routes, storage key and teacher's key against the code.
-- `tests/navegador.py` (manual, Playwright): 41 screens × 3 sizes, ten activities by touch at 412 and 320 px, keyboard,
+- `tests/navegador.py` (manual, Playwright): 53 screens × 3 sizes, thirteen activities by touch at 412 and 320 px, keyboard,
   labels inside the drawing, controls ≥ 44 px, with `window.claude` defined; the three sheets (one page each)
   and the teacher's guide (cover + one page per activity, nothing cut); with `?frases=1`, every sentence in exactly one place.

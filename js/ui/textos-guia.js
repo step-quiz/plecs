@@ -136,6 +136,46 @@
             ],
         },
 
+        'tres-angles': {
+            mates: 'Suma dels angles d’un triangle, punts mitjans i àrea.',
+            material: [
+                'Un full, unes tisores i tres colors per persona.',
+                'Convé que a cada taula hi hagi triangles ben diferents.',
+            ],
+            solucions: {
+                plega: [
+                    'Els tres angles formen un angle pla.',
+                    'El paper plegat és un rectangle amb dues capes a tot arreu.',
+                ],
+                mou: [
+                    'El plec no funciona quan l’angle B o l’angle C és obtús, perquè el punt H queda fora del paper.',
+                    'Amb el costat més llarg a baix, sempre funciona.',
+                ],
+                rao: [
+                    'El primer plec passa pels punts mitjans E i F.',
+                    'Com que EA = EB = EH, els angles A i B comparteixen el costat EH, i el mateix passa a l’altra banda.',
+                ],
+                isi: [
+                    'Els quatre vèrtexs només coincideixen si les dues diagonals són perpendiculars.',
+                    'Passa, per exemple, en els rombes i en els estels.',
+                ],
+            },
+            observa: [
+                [
+                    'Si algú no ha posat a baix el costat més llarg, pot ser que no li surti.',
+                    'Aprofita-ho: és la pregunta de «Mou».',
+                ],
+                [
+                    'Plegar un triangle no demostra res sobre els altres.',
+                    'Demana què caldria comprovar perquè el plec funcioni sempre: aquesta és la pregunta de «Per què?».',
+                ],
+                [
+                    'El rectangle té la meitat de l’àrea del triangle.',
+                    'Demana quant fan la base i l’altura del rectangle abans d’ensenyar la raó.',
+                ],
+            ],
+        },
+
         'a4': {
             mates: 'Diagonal del quadrat, √2 i semblança.',
             material: ['Dos fulls A4 iguals per parella, i cap regle.'],
@@ -239,6 +279,79 @@
                     'Les tres bisectrius es pleguen cap a un costat i la perpendicular, cap a l’altre.',
                 ],
                 ['Si cada persona dibuixa un triangle diferent, es veu que el resultat no en depèn.'],
+            ],
+        },
+
+        'tetraedre': {
+            mates: 'Triangles segons els angles, punts mitjans, teorema de Pitàgores i volum.',
+            material: [
+                'Tres fulls A4, un regle i unes tisores per grup.',
+                'Per al triangle rectangle, aprofita un angle del full, que ja fa 90°.',
+            ],
+            solucions: {
+                plega: [
+                    'L’acutangle es tanca, el rectangle queda pla i l’obtusangle no es tanca: les tres puntes no es troben.',
+                ],
+                mou: [
+                    'Només es tanca si els tres angles són aguts.',
+                    'Per veure el cas pla, cal que un angle faci exactament 90°.',
+                ],
+                rao: [
+                    'A cada vèrtex del tetraedre s’hi troben els tres angles del triangle.',
+                    'El més gran ha de ser més petit que la suma dels altres dos: per tant, ha de fer menys de 90°.',
+                ],
+                isi: [
+                    'Una tercera part.',
+                    'Si els costats de la caixa fan x, y i z, el volum del tetraedre és xyz/3, i x² = (b² + c² − a²)/2, on a, b i c són les arestes.',
+                ],
+            },
+            observa: [
+                [
+                    'Les quatre cares del tetraedre són iguals, i les arestes oposades també.',
+                    'Pregunta per què abans de passar a la pantalla.',
+                ],
+                [
+                    'Amb l’obtusangle, convé plegar les solapes del tot contra el triangle del mig.',
+                    'Així es veu el forat del dibuix de «Per què?».',
+                ],
+                [
+                    'Cada parella d’arestes oposades són diagonals de dues cares oposades de la caixa.',
+                    'Costa de veure en un dibuix: gira el cos amb el control.',
+                ],
+            ],
+        },
+
+        'dos-plecs': {
+            mates: 'Probabilitat geomètrica, desigualtat triangular i àrees.',
+            material: [
+                'Una tira de 20 cm, un regle i una calculadora per persona.',
+                'Una taula a la pissarra per apuntar els resultats.',
+            ],
+            solucions: {
+                plega: [
+                    'El triangle es pot tancar si els tres trossos fan menys de 10 cm.',
+                    'De 30 tires, és normal que se’n puguin tancar entre 3 i 12.',
+                ],
+                mou: ['La probabilitat és 1/4.', 'De 200 tires, és normal que se’n puguin tancar entre 38 i 62.'],
+                rao: [
+                    'Hi ha d’haver un plec a cada meitat de la tira, i el tros del mig ha de fer menys de 10 cm.',
+                    'La probabilitat és 1/2 · 1/2 = 1/4.',
+                ],
+                isi: ['Amb tres plecs la probabilitat és 1/2, i amb quatre, 11/16.', 'Amb n trossos és 1 − n/2ⁿ⁻¹.'],
+            },
+            observa: [
+                [
+                    'Si tries els plecs a ull, no són a l’atzar.',
+                    'Ho pots provar: la meitat de la classe amb calculadora i l’altra meitat a ull.',
+                ],
+                [
+                    'Si plegues la tira per un lloc i després plegues només el tros més llarg, l’experiment és un altre.',
+                    'Llavors la probabilitat és 2 · ln 2 − 1, aproximadament 0,39.',
+                ],
+                [
+                    'Cada punt del quadrat representa una tira sencera.',
+                    'Demana on són les tires que tenen el primer plec a 10 cm, i les que tenen els dos plecs junts.',
+                ],
             ],
         },
 

@@ -72,7 +72,7 @@
     }
 
     arrel.Activitats[ID] = {
-        ordre: 5,
+        ordre: 6,
         caixa: function (pas) {
             return [0, 0, 20.2, pas === 'isi' ? 11.2 : pas === 'rao' ? 8.8 : pas === 'mini' ? 9.4 : 7.2];
         },

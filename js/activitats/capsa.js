@@ -127,7 +127,7 @@
     }
 
     arrel.Activitats[ID] = {
-        ordre: 10,
+        ordre: 13,
         caixa: function (pas) {
             return {
                 plega: [-10.2, -10.2, 10.2, 10.2],

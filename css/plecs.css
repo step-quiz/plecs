@@ -652,6 +652,53 @@ p {
     stroke: none;
 }
 
+/* Els tres angles d'un triangle, pintats */
+.full .ang {
+    stroke: var(--vora-paper);
+    stroke-width: 0.05;
+    stroke-linejoin: round;
+}
+.full .ang.a {
+    fill: #c2410c;
+}
+.full .ang.b {
+    fill: #1d4ed8;
+}
+.full .ang.c {
+    fill: #fbbf24;
+}
+.full .ang.fi {
+    fill-opacity: 0.8;
+}
+
+/* El tetraedre i la seva caixa */
+.full .retall {
+    fill: none;
+    stroke: #64748b;
+    stroke-width: 0.1;
+    stroke-dasharray: 0.5 0.35;
+    stroke-linejoin: round;
+}
+.full .caixa {
+    stroke: var(--text);
+    stroke-width: 0.12;
+}
+
+/* La tira plegada a l'atzar */
+.full .massa {
+    fill: #fdba74;
+    stroke: var(--vora-paper);
+    stroke-width: 0.08;
+    stroke-linejoin: round;
+}
+.full .columna {
+    fill: var(--revers);
+}
+.full .exacta {
+    stroke: var(--t-triat);
+    stroke-width: 0.22;
+}
+
 /* Lletres */
 .full .mida,
 .full .nom {
